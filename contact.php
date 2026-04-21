@@ -1,0 +1,132 @@
+<?php session_start(); ?>
+<?php $page_title = 'Contact Us'; $page_desc = 'Get in touch with Deeptimes Global for repair inquiries and quote requests.'; require 'includes/header.php'; ?>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Get in touch or request a repair quote</p>
+    </div>
+</section>
+
+<!-- Contact Info + Quote Form -->
+<section class="section">
+    <div class="container contact-layout">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p class="contact-intro">Have a question or need a repair? Reach out to us through any of the channels below, or fill out the quote form.</p>
+            
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:<?php echo COMPANY_PHONE; ?>"><?php echo COMPANY_PHONE; ?></a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:<?php echo COMPANY_EMAIL; ?>"><?php echo COMPANY_EMAIL; ?></a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h3>Address</h3>
+                        <p><?php echo COMPANY_ADDRESS; ?></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/<?php echo COMPANY_WHATSAPP; ?>" target="_blank">Chat with us</a></p>
+                    </div>
+                </div>
+            </div>
+          <div class="office-hours">
+    <h3>Office Hours</h3>
+
+    <div class="hours-list">
+        <div class="hours-row">
+            <span>Monday - Saturday</span>
+            <span class="time">9:00 AM - 6:00 PM</span>
+        </div>
+
+        <div class="hours-row">
+            <span>Umuganda's day</span>
+            <span class="time">2:00 PM - 6:00 PM</span>
+        </div>
+
+        <div class="hours-row">
+            <span>Sunday</span>
+            <span class="time closed">Closed</span>
+        </div>
+    </div>
+</div>
+
+        </div>
+
+        <div class="quote-form-wrapper" id="quote-form">
+            <h2>Request a Quote</h2>
+            <p>Fill out the form and we'll respond within 24 hours.</p>
+            <form action="send-quote.php" method="POST" enctype="multipart/form-data" class="quote-form" id="quoteForm">
+                <?php include 'includes/form-feedback.php'; ?>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+250 7XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="device">Device Type *</label>
+                        <select id="device" name="device" required>
+                            <option value="">Select device type</option>
+                            <option value="Computer">Computer</option>
+                            <option value="Phone">Phone</option>
+                            <option value="TV">TV</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Printer">Printer</option>
+                            <option value="Projector">Projector</option>
+                            <option value="Network Device">Network Device</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="problem">Problem Description *</label>
+                    <textarea id="problem" name="problem" rows="5" required placeholder="Describe the issue with your device..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="image">Upload Image (optional)</label>
+                    <input type="file" id="image" name="image" accept="image/*" class="file-input">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-full">
+                    <i class="fas fa-paper-plane"></i> Send Quote Request
+                </button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Google Map -->
+<section class="map-section">
+    <div class="container">
+        <h2 class="section-title">Find Us</h2>
+        <p class="section-sub">Visit our repair center in Kigali, Rwanda</p>
+    </div>
+    <div class="map-container">
+        <iframe src="<?php echo COMPANY_MAP_EMBED; ?>" width="100%" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>

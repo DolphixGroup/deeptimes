@@ -1,0 +1,142 @@
+<?php $page_title = 'Home'; require 'includes/header.php'; ?>
+
+<!-- Hero Slider -->
+<section class="hero-slider" id="heroSlider">
+    <div class="slider-track">
+        <div class="slide active" style="background-image: url('assets/images/hero/lab.jpeg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content container">
+                <h1>Professional Computer Repair</h1>
+                <p>Expert diagnostics and repair for desktops, laptops, and all-in-one PCs</p>
+                <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('assets/images/hero/phone-tab.jpg.jpeg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content container">
+                <h1>Phone & Tablet Repair</h1>
+                <p>Screen replacements, battery fixes, and more for all smartphone brands</p>
+                <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('assets/images/hero/pro-printer.jpg.jpeg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content container">
+                <h1>Printer & Projector Services</h1>
+                <p>Complete servicing for inkjet, laser printers and all projector types</p>
+                <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('assets/images/hero/network.jpg.jpeg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content container">
+                <h1>Network & TV Repair</h1>
+                <p>Routers, switches, Smart TVs — we keep you connected</p>
+                <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
+            </div>
+        </div>
+    </div>
+    <button class="slider-arrow slider-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-arrow slider-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+</section>
+ 
+<!-- Why Choose Us -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="stats-bar">
+
+      <div class="stat-item">
+        <h2><i class="fas fa-shield-alt stat-icon"></i> Flexible</h2>
+        <p>We offer warranty on repairs depending on the type of device and service provided.</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <h2><i class="fas fa-users stat-icon"></i> <span data-count="15" data-suffix="+">0+</span></h2>
+        <p>Our Technicians</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <h2><i class="fas fa-tools stat-icon"></i> <span data-count="1000" data-suffix="+">0+</span></h2>
+        <p>Devices Repaired</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <h2><i class="fas fa-smile stat-icon"></i> <span data-count="1000" data-suffix="+">0+</span></h2>
+        <p>Happy Customers</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Services Overview -->
+<section class="section services-overview" id="services">
+    <div class="container services-wrapper">
+        
+        <!-- LEFT: IMAGE -->
+        <div class="services-image">
+            <img src="assets/images/services/repair.png" alt="Repair Services">
+        </div>
+
+        <!-- RIGHT: CARDS -->
+        <div class="services-content">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-sub">
+                We repair all types of electronic devices with fast turnaround and quality parts.
+            </p>
+
+            <div class="services-grid">
+                   <a href="service-computer.php" class="service-card"><div class="service-icon"><i class="fas fa-laptop"></i></div><p>Desktops, laptops & all-in-ones</p></a>
+            <a href="service-phone.php" class="service-card"><div class="service-icon"><i class="fas fa-mobile-alt"></i></div><p>All smartphone brands</p></a>
+            <a href="service-tv.php" class="service-card"><div class="service-icon"><i class="fas fa-tv"></i></div><p>LED, LCD, OLED & Smart TVs</p></a>
+            <a href="service-tablet.php" class="service-card"><div class="service-icon"><i class="fas fa-tablet-alt"></i></div><p>iPads & Android tablets</p></a>
+            <a href="service-printer.php" class="service-card"><div class="service-icon"><i class="fas fa-print"></i></div><p>Inkjet, laser & multifunction</p></a>
+            <a href="service-projector.php" class="service-card"><div class="service-icon"><i class="fas fa-video"></i></div><p>DLP, LCD & LED projectors</p></a>
+            <a href="service-network.php" class="service-card"><div class="service-icon"><i class="fas fa-network-wired"></i></div><p>Routers, switches & access points</p></a>
+       <a href="service-camera.php" class="service-card"><div class="service-icon"><i class="fas fa-camera"></i></div><p>CCTV installation, maintenance & security systems</p></a>
+                ...
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Brands We Support</h2>
+    <p class="section-sub">
+      We work with all major global brands to ensure high-quality repairs.
+    </p>
+
+    <div class="brands-grid">
+      <img src="assets/images/brands/hp.png" alt="HP">
+      <img src="assets/images/brands/dell.png" alt="Dell">
+      <img src="assets/images/brands/lenovo.png" alt="Lenovo">
+      <img src="assets/images/brands/apple.png" alt="Apple">
+      <img src="assets/images/brands/samsung.png" alt="Samsung">
+      <img src="assets/images/brands/epson.png" alt="Epson">
+      <img src="assets/images/brands/canon.png" alt="Canon">
+      <img src="assets/images/brands/asus.png" alt="Asus">
+      <img src="assets/images/brands/cisco.png" alt="Cisco">
+      <img src="assets/images/brands/mikrotik.png" alt="MikroTik">
+      <img src="assets/images/brands/tplink.png" alt="TP-Link">
+      <img src="assets/images/brands/ubiquiti.png" alt="Ubiquiti">
+      <img src="assets/images/brands/dlink.png" alt="D-Link">
+      <img src="assets/images/brands/netgear.png" alt="Netgear">
+    </div>
+  </div>
+</section>
+<!-- CTA -->
+<section class="section cta-section">
+    <div class="container cta-content">
+        <h2>Need a repair? Get a free quote today.</h2>
+        <p>Tell us about your device issue and we'll get back to you within 24 hours.</p>
+        <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Get Started</a> -->
+    </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
