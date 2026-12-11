@@ -72,7 +72,32 @@ if (slides.length && dotsContainer) {
         sliderInterval = setInterval(nextSlide, 5000);
     }
 
+    // Arrows: move one slide and restart the timer so it doesn't jump right after a click
+    function restartAutoSlide() {
+        clearInterval(sliderInterval);
+        startAutoSlide();
+    }
+    document.querySelector('.slider-prev')?.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        restartAutoSlide();
+    });
+    document.querySelector('.slider-next')?.addEventListener('click', () => {
+        nextSlide();
+        restartAutoSlide();
+    });
+
     startAutoSlide();
+}
+
+// ===== Footer "View More" services =====
+function toggleFooterServices(btn) {
+    const list = btn.previousElementSibling;
+    if (!list) return;
+    const expanded = list.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded', expanded);
+    btn.innerHTML = expanded
+        ? 'View Less <i class="fas fa-chevron-up"></i>'
+        : 'View More <i class="fas fa-chevron-down"></i>';
 }
 
 // ===== Gallery =====

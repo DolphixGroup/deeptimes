@@ -3,11 +3,10 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <div class="footer-brand">
-                      <a href="index.php" class="logo-link">
-            <!-- <img src="assets/images/logo/logo.png" alt="Deeptimes Global" class="logo-img"> -->
-            <div class="logo-text">
-                
-                <span class="logo-taglin">Professional repair services for all your electronic devices. Fast, reliable, and affordable — serving Kigali and beyond.</span>
+                    <a href="index.php" class="logo-link">
+                        <img src="assets/images/logo/logo.png" alt="DeepTimes Global" class="logo-img" width="200" height="60" loading="lazy">
+                        <div class="logo-text">
+                            <span class="logo-taglin">Professional repair services for all your electronic devices. Fast, reliable, and affordable — serving Kigali and beyond.</span>
             </div>
         </a>
                 </div>
@@ -61,6 +60,5 @@
     <i class="fab fa-whatsapp"></i>
 </a>
 
-<script src="js/main.js"></script>
 </body>
 </html>

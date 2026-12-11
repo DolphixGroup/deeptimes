@@ -47,8 +47,8 @@
     <div class="stats-bar">
 
       <div class="stat-item">
-        <h2><i class="fas fa-shield-alt stat-icon"></i> Flexible</h2>
-        <p>We offer warranty on repairs depending on the type of device and service provided.</p>
+        <h2><i class="fas fa-shield-alt stat-icon"></i> Warranty</h2>
+        <p>Depends on device &amp; service</p>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
@@ -62,8 +62,8 @@
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
-        <h2><i class="fas fa-smile stat-icon"></i> <span data-count="1000" data-suffix="+">0+</span></h2>
-        <p>Happy Customers</p>
+        <h2><i class="fas fa-laptop-medical stat-icon"></i> <span data-count="8" data-suffix="">0</span></h2>
+        <p>Device Categories Serviced</p>
       </div>
 
     </div>
@@ -96,7 +96,6 @@
             <a href="service-projector.php" class="service-card"><div class="service-icon"><i class="fas fa-video"></i></div><p>DLP, LCD & LED projectors</p></a>
             <a href="service-network.php" class="service-card"><div class="service-icon"><i class="fas fa-network-wired"></i></div><p>Routers, switches & access points</p></a>
        <a href="service-camera.php" class="service-card"><div class="service-icon"><i class="fas fa-camera"></i></div><p>CCTV installation, maintenance & security systems</p></a>
-                ...
             </div>
         </div>
 
@@ -135,7 +134,10 @@
     <div class="container cta-content">
         <h2>Need a repair? Get a free quote today.</h2>
         <p>Tell us about your device issue and we'll get back to you within 24 hours.</p>
-        <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Get Started</a> -->
+        <div class="cta-buttons">
+            <a href="contact.php#quote-form" class="btn btn-primary btn-lg"><i class="fas fa-file-alt"></i> Request a Quote</a>
+            <a href="https://wa.me/<?php echo COMPANY_WHATSAPP; ?>" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
     </div>
 </section>
 

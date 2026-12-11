@@ -623,3 +623,32 @@ a:hover { color: var(--accent-hover); }
         grid-template-columns: 1fr;
     }
 }
+/* ===== Visible-bug fixes (2026-12) ===== */
+
+/* Logo on dark backgrounds: the logo is black on transparent, so turn it white */
+.navbar.scrolled .logo-img,
+.footer .logo-img { filter: brightness(0) invert(1); }
+
+/* Footer brand: logo above a readable sentence (was a shouty uppercase block) */
+.footer-brand .logo-link { flex-direction: column; align-items: flex-start; gap: 14px; }
+.footer-brand .logo-img { height: 44px; }
+.footer-brand .logo-taglin {
+    color: rgba(255,255,255,0.65); font-size: 0.9rem; font-weight: 400;
+    text-transform: none; letter-spacing: normal; line-height: 1.6; max-width: 320px;
+}
+
+/* Header tagline crowds the header on small screens */
+@media (max-width: 1199px) {
+    .logo-tagline { display: none; }
+}
+@media (min-width: 769px) {
+    .nav-links a { white-space: nowrap; }
+}
+
+/* CTA buttons */
+.cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-whatsapp { background: #25d366; color: #fff; }
+.btn-whatsapp:hover { background: #1ebe5a; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+@media (max-width: 480px) {
+    .cta-buttons .btn { width: 100%; justify-content: center; }
+}
