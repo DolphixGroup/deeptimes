@@ -17,7 +17,7 @@
                 <p>Whether you're an individual, a small business, or a large organization, we're here to keep your devices running smoothly and efficiently.</p>
             </div>
             <div class="about-visual">
-                <img src="assets/images/about.jpg" alt="Deeptimes Global Repair Services">
+                <img src="assets/images/about.webp" alt="Deeptimes Global Repair Services">
             </div>
         </div>
     </div>

@@ -1,9 +1,9 @@
-<?php $page_title = 'Home'; require 'includes/header.php'; ?>
+<?php $page_title = 'Home'; $preload_image = 'assets/images/hero/lab.webp'; require 'includes/header.php'; ?>
 
 <!-- Hero Slider -->
 <section class="hero-slider" id="heroSlider">
     <div class="slider-track">
-        <div class="slide active" style="background-image: url('assets/images/hero/lab.jpeg');">
+        <div class="slide active" style="background-image: url('assets/images/hero/lab.webp');">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
                 <h1>Professional Computer Repair</h1>
@@ -11,7 +11,7 @@
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>
         </div>
-        <div class="slide" style="background-image: url('assets/images/hero/phone-tab.jpg.jpeg');">
+        <div class="slide" data-bg="assets/images/hero/phone-tab.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
                 <h1>Phone & Tablet Repair</h1>
@@ -19,7 +19,7 @@
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>
         </div>
-        <div class="slide" style="background-image: url('assets/images/hero/pro-printer.jpg.jpeg');">
+        <div class="slide" data-bg="assets/images/hero/pro-printer.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
                 <h1>Printer & Projector Services</h1>
@@ -27,7 +27,7 @@
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>
         </div>
-        <div class="slide" style="background-image: url('assets/images/hero/network.jpg.jpeg');">
+        <div class="slide" data-bg="assets/images/hero/network.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
                 <h1>Network & TV Repair</h1>
@@ -77,7 +77,7 @@
         
         <!-- LEFT: IMAGE -->
         <div class="services-image">
-            <img src="assets/images/services/repair.png" alt="Repair Services">
+            <img src="assets/images/services/repair.webp" alt="Repair Services" width="500" height="500" loading="lazy" decoding="async">
         </div>
 
         <!-- RIGHT: CARDS -->
@@ -112,20 +112,20 @@
     </p>
 
     <div class="brands-grid">
-      <img src="assets/images/brands/hp.png" alt="HP">
-      <img src="assets/images/brands/dell.png" alt="Dell">
-      <img src="assets/images/brands/lenovo.png" alt="Lenovo">
-      <img src="assets/images/brands/apple.png" alt="Apple">
-      <img src="assets/images/brands/samsung.png" alt="Samsung">
-      <img src="assets/images/brands/epson.png" alt="Epson">
-      <img src="assets/images/brands/canon.png" alt="Canon">
-      <img src="assets/images/brands/asus.png" alt="Asus">
-      <img src="assets/images/brands/cisco.png" alt="Cisco">
-      <img src="assets/images/brands/mikrotik.png" alt="MikroTik">
-      <img src="assets/images/brands/tplink.png" alt="TP-Link">
-      <img src="assets/images/brands/ubiquiti.png" alt="Ubiquiti">
-      <img src="assets/images/brands/dlink.png" alt="D-Link">
-      <img src="assets/images/brands/netgear.png" alt="Netgear">
+      <img src="assets/images/brands/hp.webp" alt="HP" loading="lazy" decoding="async">
+      <img src="assets/images/brands/dell.webp" alt="Dell" loading="lazy" decoding="async">
+      <img src="assets/images/brands/lenovo.webp" alt="Lenovo" loading="lazy" decoding="async">
+      <img src="assets/images/brands/apple.webp" alt="Apple" loading="lazy" decoding="async">
+      <img src="assets/images/brands/samsung.webp" alt="Samsung" loading="lazy" decoding="async">
+      <img src="assets/images/brands/epson.webp" alt="Epson" loading="lazy" decoding="async">
+      <img src="assets/images/brands/canon.webp" alt="Canon" loading="lazy" decoding="async">
+      <img src="assets/images/brands/asus.webp" alt="Asus" loading="lazy" decoding="async">
+      <img src="assets/images/brands/cisco.webp" alt="Cisco" loading="lazy" decoding="async">
+      <img src="assets/images/brands/mikrotik.webp" alt="MikroTik" loading="lazy" decoding="async">
+      <img src="assets/images/brands/tplink.webp" alt="TP-Link" loading="lazy" decoding="async">
+      <img src="assets/images/brands/ubiquiti.webp" alt="Ubiquiti" loading="lazy" decoding="async">
+      <img src="assets/images/brands/dlink.webp" alt="D-Link" loading="lazy" decoding="async">
+      <img src="assets/images/brands/netgear.webp" alt="Netgear" loading="lazy" decoding="async">
     </div>
   </div>
 </section>

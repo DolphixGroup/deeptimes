@@ -17,13 +17,13 @@ require 'includes/header.php';
         <!-- Gallery -->
         <div class="service-gallery">
             <div class="gallery-main">
-                <img id="mainImg" src="assets/images/services/camera/1.jpg" alt="Camera Installation" onerror="this.src='assets/images/placeholder.jpg'">
+                <img id="mainImg" src="assets/images/services/camera/1.webp" alt="Camera Installation" onerror="this.src='assets/images/placeholder.jpg'">
             </div>
             <div class="gallery-thumbs">
-                <img src="assets/images/services/camera/1.jpg" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
-                <img src="assets/images/services/camera/2.jpg" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/camera/3.jpg" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/camera/4.jpg" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/camera/1.webp" alt="Camera Installation 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
+                <img src="assets/images/services/camera/2.jpg" alt="Camera Installation 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/camera/3.jpg" alt="Camera Installation 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/camera/4.jpg" alt="Camera Installation 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
 

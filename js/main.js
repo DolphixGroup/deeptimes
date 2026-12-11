@@ -54,7 +54,19 @@ if (slides.length && dotsContainer) {
         dotsContainer.appendChild(dot);
     });
 
+    // Slides 2+ carry their photo in data-bg so they don't slow the first screen.
+    function loadSlideBg(slide) {
+        if (slide && slide.dataset.bg) {
+            slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+            delete slide.dataset.bg;
+        }
+    }
+    function loadAllSlideBgs() { slides.forEach(loadSlideBg); }
+    if (document.readyState === 'complete') loadAllSlideBgs();
+    else window.addEventListener('load', loadAllSlideBgs);
+
     function goToSlide(index) {
+        loadSlideBg(slides[(index + slides.length) % slides.length]);
         slides[currentSlide].classList.remove('active');
         document.querySelectorAll('.slider-dot')[currentSlide]?.classList.remove('active');
 

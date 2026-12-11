@@ -14,9 +14,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/form-feedback.css">
-    <script src="/js/main.js" defer></script>
+    <?php if (!empty($preload_image)): ?><link rel="preload" as="image" href="<?php echo $preload_image; ?>" fetchpriority="high"><?php endif; ?>
+    <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/../css/style.css'); ?>">
+    <link rel="stylesheet" href="css/form-feedback.css?v=<?php echo @filemtime(__DIR__ . '/../css/form-feedback.css'); ?>">
+    <script src="/js/main.js?v=<?php echo filemtime(__DIR__ . '/../js/main.js'); ?>" defer></script>
 </head>
 <body>
 

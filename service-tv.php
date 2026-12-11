@@ -11,13 +11,13 @@
     <div class="container service-detail">
         <div class="service-gallery">
             <div class="gallery-main">
-                <img id="mainImg" src="assets/images/services/tv/2.jpg" alt="TV Repair" onerror="this.src='assets/images/placeholder.jpg'">
+                <img id="mainImg" src="assets/images/services/tv/2.webp" alt="TV Repair" onerror="this.src='assets/images/placeholder.jpg'">
             </div>
             <div class="gallery-thumbs">
-                <img src="assets/images/services/tv/1.jpg" alt="TV Repair 1" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
-                <img src="assets/images/services/tv/2.jpg" alt="TV Repair 2" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tv/3.webp" alt="TV Repair 3" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tv/" alt="TV Repair 4" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tv/1.webp" alt="TV Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
+                <img src="assets/images/services/tv/2.webp" alt="TV Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tv/3.opt.webp" alt="TV Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tv/" alt="TV Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">

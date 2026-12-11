@@ -11,13 +11,13 @@
     <div class="container service-detail">
         <div class="service-gallery">
             <div class="gallery-main">
-                <img id="mainImg" src="assets/images/services/tablet/tablet-repair3.jpg" alt="Tablet Repair" onerror="this.src='assets/images/placeholder.jpg'">
+                <img id="mainImg" src="assets/images/services/tablet/tablet-repair3.webp" alt="Tablet Repair" onerror="this.src='assets/images/placeholder.jpg'">
             </div>
             <div class="gallery-thumbs">
-                <img src="assets/images/services/tablet/tablet-repair4.jpg" alt="Tablet Repair 1" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
-                <img src="assets/images/services/tablet/tablet-repair.jpg" alt="Tablet Repair 2" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tablet/Tab.jpg" alt="Tablet Repair 3" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tablet/4.jpg" alt="Tablet Repair 4" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tablet/tablet-repair4.webp" alt="Tablet Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
+                <img src="assets/images/services/tablet/tablet-repair.webp" alt="Tablet Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tablet/Tab.jpg" alt="Tablet Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
+                <img src="assets/images/services/tablet/4.jpg" alt="Tablet Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">
