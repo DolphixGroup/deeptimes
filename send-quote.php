@@ -91,6 +91,7 @@ try {
 
     $confirm->setFrom(SMTP_FROM, SMTP_FROM_NAME);
     $confirm->addAddress($email, $name);
+    $confirm->addReplyTo(COMPANY_PUBLIC_EMAIL, COMPANY_NAME);
 
     $confirm->isHTML(true);
     $confirm->Subject = "We received your quote request — " . COMPANY_NAME;
@@ -108,7 +109,7 @@ try {
                     <li><strong>Problem:</strong> " . htmlspecialchars($problem) . "</li>
                 </ul>
                 <p>If you need urgent assistance, contact us directly:</p>
-                <p>📞 " . COMPANY_PHONE . "<br>📧 " . COMPANY_EMAIL . "</p>
+                <p>📞 " . COMPANY_PHONE . "<br>📧 " . COMPANY_PUBLIC_EMAIL . "</p>
             </div>
             <div style='background:#1e293b;color:#94a3b8;padding:15px;text-align:center;font-size:13px;'>
                 © " . date('Y') . " " . COMPANY_NAME . ". All rights reserved.

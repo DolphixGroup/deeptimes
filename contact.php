@@ -27,7 +27,7 @@
                     <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
                     <div>
                         <h3>Email</h3>
-                        <p><a href="mailto:<?php echo COMPANY_EMAIL; ?>"><?php echo COMPANY_EMAIL; ?></a></p>
+                        <p><a href="mailto:<?php echo COMPANY_PUBLIC_EMAIL; ?>"><?php echo COMPANY_PUBLIC_EMAIL; ?></a></p>
                     </div>
                 </div>
                 <div class="contact-card">

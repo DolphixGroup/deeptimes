@@ -652,3 +652,7 @@ a:hover { color: var(--accent-hover); }
 @media (max-width: 480px) {
     .cta-buttons .btn { width: 100%; justify-content: center; }
 }
+
+/* Footer contact links (email) match the footer text */
+.footer-col p a { color: inherit; }
+.footer-col p a:hover { color: #fff; }

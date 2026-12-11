@@ -38,7 +38,7 @@
           <div class="footer-col">
     <h4>Contact</h4>
     <p><i class="fas fa-phone"></i> <?php echo COMPANY_PHONE; ?></p>
-    <p><i class="fas fa-envelope"></i> <?php echo COMPANY_EMAIL; ?></p>
+    <p><i class="fas fa-envelope"></i> <a href="mailto:<?php echo COMPANY_PUBLIC_EMAIL; ?>"><?php echo COMPANY_PUBLIC_EMAIL; ?></a></p>
     <p><i class="fas fa-map-marker-alt"></i> <?php echo COMPANY_ADDRESS; ?></p>
     <div class="footer-socials">
         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

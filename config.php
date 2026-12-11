@@ -1,6 +1,9 @@
 <?php
 define('COMPANY_NAME', 'DeepTimes Global');
+// Inbox that receives quote requests from the website form
 define('COMPANY_EMAIL', 'deeptimeglobalsu@gmail.com');
+// Address shown to customers on the site and in emails (forwards to COMPANY_EMAIL)
+define('COMPANY_PUBLIC_EMAIL', 'info@deeptimesglobal.com');
 define('COMPANY_PHONE', '+250 783309626');
 define('COMPANY_WHATSAPP', '250783309626');
 define('COMPANY_ADDRESS', 'Kigali, Rwanda');
