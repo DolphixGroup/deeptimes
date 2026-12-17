@@ -127,31 +127,48 @@ require 'includes/header.php';   // also loads $services (includes/services-data
     </div>
 </section>
 
-<!-- 6. Brands -->
-<section class="home-section" aria-labelledby="brands-title">
+<!-- 6. Brands: slim band, logos slide slowly (still row if the visitor prefers less motion) -->
+<section class="brand-band" aria-labelledby="brands-title">
     <div class="container">
-        <div class="home-heading">
-            <h2 id="brands-title">Brands we repair</h2>
-            <p>We work on all major brands, including:</p>
-        </div>
-        <div class="home-brands">
-            <img src="assets/images/brands/hp.webp" alt="HP" width="89" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/dell.webp" alt="Dell" width="90" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/lenovo.webp" alt="Lenovo" width="144" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/apple.webp" alt="Apple" width="139" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/samsung.webp" alt="Samsung" width="180" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/epson.webp" alt="Epson" width="258" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/canon.webp" alt="Canon" width="423" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/asus.webp" alt="Asus" width="127" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/cisco.webp" alt="Cisco" width="153" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/mikrotik.webp" alt="MikroTik" width="245" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/tplink.webp" alt="TP-Link" width="185" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/ubiquiti.webp" alt="Ubiquiti" width="243" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/dlink.webp" alt="D-Link" width="382" height="90" loading="lazy" decoding="async">
-            <img src="assets/images/brands/netgear.webp" alt="Netgear" width="605" height="90" loading="lazy" decoding="async">
-        </div>
-        <p class="brands-note">Brand names and logos belong to their owners; we are not an authorised service partner.</p>
+        <h2 id="brands-title" class="brand-band-label">We repair all major brands</h2>
     </div>
+    <div class="brand-marquee">
+        <div class="brand-track">
+            <div class="brand-group">
+                <img src="assets/images/brands/hp.webp" alt="HP" width="89" height="90" decoding="async">
+                <img src="assets/images/brands/dell.webp" alt="Dell" width="90" height="90" decoding="async">
+                <img src="assets/images/brands/lenovo.webp" alt="Lenovo" width="144" height="90" decoding="async">
+                <img src="assets/images/brands/apple.webp" alt="Apple" width="139" height="90" decoding="async">
+                <img src="assets/images/brands/samsung.webp" alt="Samsung" width="180" height="90" decoding="async">
+                <img src="assets/images/brands/epson.webp" alt="Epson" width="258" height="90" decoding="async">
+                <img src="assets/images/brands/canon.webp" alt="Canon" width="423" height="90" decoding="async">
+                <img src="assets/images/brands/asus.webp" alt="Asus" width="127" height="90" decoding="async">
+                <img src="assets/images/brands/cisco.webp" alt="Cisco" width="153" height="90" decoding="async">
+                <img src="assets/images/brands/mikrotik.webp" alt="MikroTik" width="245" height="90" decoding="async">
+                <img src="assets/images/brands/tplink.webp" alt="TP-Link" width="185" height="90" decoding="async">
+                <img src="assets/images/brands/ubiquiti.webp" alt="Ubiquiti" width="243" height="90" decoding="async">
+                <img src="assets/images/brands/dlink.webp" alt="D-Link" width="382" height="90" decoding="async">
+                <img src="assets/images/brands/netgear.webp" alt="Netgear" width="605" height="90" decoding="async">
+            </div>
+            <div class="brand-group" aria-hidden="true">
+                <img src="assets/images/brands/hp.webp" alt="" width="89" height="90" decoding="async">
+                <img src="assets/images/brands/dell.webp" alt="" width="90" height="90" decoding="async">
+                <img src="assets/images/brands/lenovo.webp" alt="" width="144" height="90" decoding="async">
+                <img src="assets/images/brands/apple.webp" alt="" width="139" height="90" decoding="async">
+                <img src="assets/images/brands/samsung.webp" alt="" width="180" height="90" decoding="async">
+                <img src="assets/images/brands/epson.webp" alt="" width="258" height="90" decoding="async">
+                <img src="assets/images/brands/canon.webp" alt="" width="423" height="90" decoding="async">
+                <img src="assets/images/brands/asus.webp" alt="" width="127" height="90" decoding="async">
+                <img src="assets/images/brands/cisco.webp" alt="" width="153" height="90" decoding="async">
+                <img src="assets/images/brands/mikrotik.webp" alt="" width="245" height="90" decoding="async">
+                <img src="assets/images/brands/tplink.webp" alt="" width="185" height="90" decoding="async">
+                <img src="assets/images/brands/ubiquiti.webp" alt="" width="243" height="90" decoding="async">
+                <img src="assets/images/brands/dlink.webp" alt="" width="382" height="90" decoding="async">
+                <img src="assets/images/brands/netgear.webp" alt="" width="605" height="90" decoding="async">
+            </div>
+        </div>
+    </div>
+    <p class="brand-band-note">Trademarks belong to their respective owners.</p>
 </section>
 
 <!-- 7. Testimonials (shown only when $reviews has real reviews) -->
