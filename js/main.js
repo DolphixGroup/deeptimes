@@ -131,9 +131,93 @@ async function shrinkPhoto(file) {
     }
 }
 
+// ===== Quote form checks: same rules as includes/quote-rules.php =====
+const EMAIL_TYPOS = {
+    'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com',
+    'gnail.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com',
+    'gmail.om': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.cm': 'yahoo.com',
+    'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.co': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outloook.com': 'outlook.com', 'icloud.co': 'icloud.com'
+};
+const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'azertyuiop', 'qsdfghjklm', 'wxcvbn'];
+
+function hasKeyMash(text) {
+    const t = text.toLowerCase();
+    return KEY_ROWS.some(row => [row, [...row].reverse().join('')].some(r => {
+        for (let i = 0; i + 5 <= r.length; i++) if (t.includes(r.slice(i, i + 5))) return true;
+        return false;
+    }));
+}
+
+const quoteChecks = {
+    name(v) {
+        v = v.trim();
+        if (!/^\p{L}[\p{L}\p{M} .'\-]{1,99}$/u.test(v) || (v.match(/\p{L}/gu) || []).length < 2)
+            return 'Please enter your name using letters (for example: Aline Uwase).';
+        return '';
+    },
+    phone(v, form) {
+        v = v.trim();
+        const email = form.elements.email ? form.elements.email.value.trim() : '';
+        if (!v) return email ? '' : 'Please give a phone number so we can reply.';
+        const digits = (v.match(/\d/g) || []).length;
+        if (!/^\+?[\d\s().\-]+$/.test(v) || digits < 9 || digits > 15)
+            return 'Please check your phone number (for example: 0788 123 456 or +250 788 123 456).';
+        return '';
+    },
+    email(v) {
+        v = v.trim();
+        if (!v) return '';
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return 'Please check your email address (example: name@gmail.com).';
+        const [user, domain] = [v.slice(0, v.lastIndexOf('@')), v.slice(v.lastIndexOf('@') + 1).toLowerCase()];
+        if (/\.(con|cmo|ocm|comm)$/.test(domain)) return 'Please check the end of your email address: did you mean ".com"?';
+        if (EMAIL_TYPOS[domain]) return 'Did you mean ' + user + '@' + EMAIL_TYPOS[domain] + '? Please check your email address.';
+        return '';
+    },
+    problem(v) {
+        const text = v.trim().replace(/\s+/g, ' ');
+        const letters = text.replace(/[^\p{L}]/gu, '');
+        const words = text.split(' ').filter(w => /\p{L}{2,}/u.test(w));
+        if (text.length < 10 || words.length < 2)
+            return 'Please describe the problem in a few words (for example: "Screen cracked after a fall").';
+        if (/https?:\/\/|www\.|\.(com|net|org|ru|xyz|top)\//i.test(text))
+            return 'Please describe the problem in words; links are not accepted.';
+        const vowels = (letters.match(/[aeiouyàâéèêëîïôûü]/giu) || []).length;
+        if (letters.length < 6 || /(.)\1{5,}/u.test(text.toLowerCase())
+            || new Set(letters.toLowerCase()).size < 5 || hasKeyMash(text) || vowels < letters.length * 0.2)
+            return 'This description does not look like real words. Please tell us what is wrong with the device.';
+        return '';
+    }
+};
+
+// Show each rule's message on its field (the browser's own bubble), and clear it as they type.
+function checkQuoteForm(form) {
+    let firstBad = null;
+    for (const [field, check] of Object.entries(quoteChecks)) {
+        const el = form.elements[field];
+        if (!el) continue;
+        el.setCustomValidity('');
+        if (!el.checkValidity()) { firstBad = firstBad || el; continue; }   // empty required field etc.
+        const problem = check(el.value, form);
+        el.setCustomValidity(problem);
+        if (problem && !firstBad) firstBad = el;
+    }
+    return firstBad;
+}
+
 document.querySelectorAll('form.quote-form, #quoteForm').forEach(form => {
+    form.setAttribute('novalidate', '');          // we show the messages ourselves, field by field
+    form.querySelectorAll('input, textarea, select').forEach(el => {
+        el.addEventListener('input', () => el.setCustomValidity(''));
+        el.addEventListener('blur', () => {
+            const check = quoteChecks[el.name];
+            if (check && el.value.trim()) el.setCustomValidity(check(el.value, form));
+        });
+    });
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const bad = checkQuoteForm(form);
+        if (bad) { bad.reportValidity(); bad.focus(); return; }
         const msg = form.querySelector('.form-message');
         const btn = form.querySelector('button[type="submit"]');
         const label = btn.innerHTML;

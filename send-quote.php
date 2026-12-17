@@ -9,6 +9,7 @@
 session_start();
 require_once 'config.php';
 require_once 'vendor/autoload.php';
+require_once 'includes/quote-rules.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -92,16 +93,9 @@ $phone   = trim($_POST['phone'] ?? '');
 $device  = trim($_POST['device'] ?? '');
 $problem = trim($_POST['problem'] ?? '');
 
-$errors = [];
-if ($name === '')                                                 $errors[] = 'Please enter your name.';
-if ($phone === '' && $email === '')                               $errors[] = 'Please give a phone number or email so we can reply.';
-if ($phone !== '' && preg_match_all('/\d/', $phone) < 7)          $errors[] = 'Please check your phone number (at least 7 digits).';
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))  $errors[] = 'Please check your email address.';
-if ($device === '')                                               $errors[] = 'Please choose a device type.';
-if ($problem === '')                                              $errors[] = 'Please describe the problem.';
-if (mb_strlen($name) > 100 || mb_strlen($phone) > 30 || mb_strlen($device) > 50 || mb_strlen($problem) > 5000) {
-    $errors[] = 'Some answers are too long.';
-}
+// Name, contact details and description: see includes/quote-rules.php
+$errors = quote_validate($name, $email, $phone, $device, $problem);
+if (mb_strlen($phone) > 30 || mb_strlen($device) > 50) $errors[] = 'Some answers are too long.';
 
 // Optional photo: images only, max 5 MB, attached straight from PHP's temp file (never stored on the site).
 $attachment = null;

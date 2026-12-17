@@ -83,7 +83,7 @@ $v = fn($k) => htmlspecialchars($old[$k] ?? '', ENT_QUOTES, 'UTF-8');
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone or WhatsApp number *</label>
-                        <input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" pattern="[+]?[0-9 \(\)\-]{7,}" title="Enter a phone number with at least 7 digits, e.g. +250 788 123 456" placeholder="+250 7XX XXX XXX" value="<?php echo $v('phone'); ?>">
+                        <input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+250 7XX XXX XXX" value="<?php echo $v('phone'); ?>">
                     </div>
                     <div class="form-group">
                         <label for="device">Device Type *</label>
