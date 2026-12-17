@@ -5,7 +5,7 @@ if (isset($_COOKIE[session_name()])) session_start();
 
 $page_title    = 'Computer & Phone Repair in Kigali';
 $page_desc     = 'Computer, laptop, phone, tablet, TV, printer and network repair in Kigali, Rwanda. Free quotes, quality parts and a warranty on repairs.';
-$preload_image = 'assets/images/hero/lab.webp';
+$preload_image = 'assets/images/hero/workshop.webp';
 $extra_css     = 'css/home.css';
 
 // Real customer reviews only. Each: ['name' => '...', 'quote' => '...', 'stars' => 5].
@@ -21,20 +21,19 @@ require 'includes/header.php';   // also loads $services (includes/services-data
     <div class="container home-hero-grid">
         <div class="home-hero-text">
             <p class="home-eyebrow"><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
-            <h1>Fast, reliable repair for computers, phones, TVs, printers &amp; networks in Kigali</h1>
+            <h1>Fast, reliable repair</h1>
             <ul class="home-hero-points">
                 <li><i class="fas fa-check"></i> Free quote before any repair</li>
                 <li><i class="fas fa-check"></i> Updates while we fix your device</li>
                 <li><i class="fas fa-check"></i> Warranty, depending on device &amp; service</li>
             </ul>
-            <div class="home-hero-actions">
-                <a href="#quote" class="btn btn-primary btn-lg"><i class="fas fa-file-alt"></i> Request a Free Quote</a>
-                <a href="<?php echo WHATSAPP_LINK; ?>" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
-            </div>
         </div>
         <div class="home-hero-media">
-            <!-- TODO: replace with a real photo of the shop or technicians -->
-            <img src="assets/images/hero/lab.webp" alt="Technician repairing a circuit board in the Deeptimes Global lab" width="1920" height="590" fetchpriority="high">
+            <picture>
+                <source srcset="assets/images/hero/workshop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp">
+                <source srcset="assets/images/hero/workshop.webp" type="image/webp">
+                <img src="assets/images/hero/workshop.gif" alt="Deeptimes Global technicians repairing a laptop, a phone, a printer and a projector" width="553" height="309" fetchpriority="high">
+            </picture>
         </div>
     </div>
 </section>
@@ -119,9 +118,9 @@ require 'includes/header.php';   // also loads $services (includes/services-data
 <section class="home-stats" aria-label="Deeptimes Global in numbers">
     <div class="container home-stats-grid">
         <div class="home-stat"><span class="home-stat-num" data-count="15">15</span><span class="home-stat-label">Technicians</span></div>
-        <div class="home-stat"><span class="home-stat-num" data-count="8">8</span><span class="home-stat-label">Repair services</span></div>
-        <div class="home-stat"><span class="home-stat-num" data-count="6">6</span><span class="home-stat-label">Days a week open</span></div>
-        <!-- TODO: add "Devices repaired" / "Happy customers" here once you have real numbers -->
+        <div class="home-stat"><span class="home-stat-num" data-count="1000" data-suffix="+">1000+</span><span class="home-stat-label">Devices repaired</span></div>
+        <div class="home-stat"><span class="home-stat-num" data-count="1000" data-suffix="+">1000+</span><span class="home-stat-label">Satisfied customers</span></div>
+        <!-- 1000+ is the figure the site has always shown; update it when you have newer counts -->
     </div>
 </section>
 

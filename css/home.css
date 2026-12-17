@@ -16,27 +16,25 @@
 
 /* ---------- 1. Hero ---------- */
 .home-hero {
-    padding: 6.5rem 0 3rem;                     /* room for the fixed navbar */
+    padding: 5.5rem 0 2rem;                     /* room for the fixed navbar */
     background:
         radial-gradient(1000px 500px at 90% -10%, rgba(0,112,243,0.35), transparent 60%),
         linear-gradient(160deg, var(--primary) 0%, #0d2f52 100%);
     color: #fff;
     overflow: hidden;
 }
-.home-hero-grid { display: grid; gap: 2rem; align-items: center; }
+.home-hero-grid { display: grid; gap: 1.5rem; align-items: center; }
 .home-eyebrow {
     display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;
     color: #bfdbfe; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
     padding: 4px 12px; border-radius: 999px; margin-bottom: 1rem;
 }
-.home-hero h1 { font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; }
-.home-hero-points { list-style: none; margin: 1.25rem 0 1.75rem; display: grid; gap: 8px; }
+.home-hero h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; }
+.home-hero-points { list-style: none; margin: 1rem 0 0; display: grid; gap: 8px; }
 .home-hero-points li { display: flex; gap: 10px; align-items: baseline; color: rgba(255,255,255,0.88); font-size: 1rem; }
 .home-hero-points i { color: #4ade80; font-size: 0.85rem; }
-.home-hero-actions { display: flex; flex-direction: column; gap: 12px; }
-.home-hero-actions .btn { justify-content: center; }
 .home-hero-media img {
-    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px;
+    width: 100%; height: auto; border-radius: 20px;
     box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1);
 }
 
@@ -92,7 +90,7 @@
 /* ---------- 5. Stats ---------- */
 .home-stats { background: var(--primary); color: #fff; padding: 2.25rem 0; }
 .home-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
-.home-stat-num { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.home-stat-num { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .home-stat-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
 
 /* ---------- 6. Brands ---------- */
@@ -161,15 +159,20 @@
 }
 
 /* ---------- Tablet (768px+) ---------- */
+@media (min-width: 400px) {
+    .home-stat-num { font-size: 2rem; }
+}
+
 @media (min-width: 768px) {
     .home-section { padding: 4.5rem 0; }
     .home-heading h2 { font-size: 2rem; }
-    .home-hero h1 { font-size: 2.5rem; }
-    .home-hero-actions { flex-direction: row; flex-wrap: wrap; }
+    .home-hero h1 { font-size: 2.75rem; }
     .benefit-grid { grid-template-columns: repeat(3, 1fr); }
     .home-services { grid-template-columns: repeat(2, 1fr); }
     .home-steps { grid-template-columns: repeat(2, 1fr); }
     .home-stat-num { font-size: 2.5rem; }
+    .home-hero-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .home-hero-points li { font-size: 0.95rem; }
     .home-brands img { width: 104px; height: 38px; }
     .home-reviews { grid-template-columns: repeat(3, 1fr); }
     .home-quote-form { padding: 2rem; }
@@ -178,9 +181,9 @@
 
 /* ---------- Desktop (1024px+) ---------- */
 @media (min-width: 1024px) {
-    .home-hero { padding: 8rem 0 4.5rem; }
+    .home-hero { padding: 6.5rem 0 3rem; }
     .home-hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
-    .home-hero h1 { font-size: 3rem; }
+    .home-hero h1 { font-size: 3.25rem; }
     .home-services { grid-template-columns: repeat(4, 1fr); }
     .home-service { grid-template-columns: 1fr; padding: 1.5rem; }
     .home-service-icon { grid-row: auto; margin-bottom: 0.75rem; }
