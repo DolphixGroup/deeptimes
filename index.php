@@ -1,7 +1,7 @@
 <?php
 $page_title    = 'Computer & Phone Repair in Kigali';
 $page_desc     = 'Computer, laptop, phone, tablet, TV, printer and network repair in Kigali, Rwanda. Free quotes, quality parts and a warranty on repairs.';
-$preload_image = 'assets/images/hero/workshop.webp';
+$preload_image = 'assets/images/hero/lab.webp';
 $extra_css     = 'css/home.css';
 
 // Real customer reviews only. Each: ['name' => '...', 'quote' => '...', 'stars' => 5].
@@ -15,11 +15,7 @@ require 'includes/header.php';   // also loads $services (includes/services-data
 <!-- 1. Hero -->
 <section class="home-hero">
     <div class="home-hero-media" aria-hidden="true">
-        <picture>
-            <source srcset="assets/images/hero/workshop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp">
-            <source srcset="assets/images/hero/workshop.webp" type="image/webp">
-            <img src="assets/images/hero/workshop.gif" alt="" width="553" height="309" fetchpriority="high">
-        </picture>
+        <img src="assets/images/hero/lab.webp" alt="" width="1920" height="590" fetchpriority="high">
     </div>
     <div class="container home-hero-grid">
         <div class="home-hero-text">
@@ -37,7 +33,16 @@ require 'includes/header.php';   // also loads $services (includes/services-data
 <!-- 2. Key benefits -->
 <section class="home-section home-benefits" aria-labelledby="benefits-title">
     <div class="container">
-        <h2 id="benefits-title" class="visually-hidden">Why choose Deeptimes Global</h2>
+        <div class="benefits-layout">
+        <div class="benefits-media" data-reveal>
+            <picture>
+                <source srcset="assets/images/hero/workshop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp">
+                <source srcset="assets/images/hero/workshop.webp" type="image/webp">
+                <img src="assets/images/hero/workshop.gif" alt="Deeptimes Global technicians repairing a laptop, a phone, a printer and a projector" width="553" height="309" loading="lazy">
+            </picture>
+        </div>
+        <div>
+        <h2 id="benefits-title" class="benefits-title">Why choose Deeptimes Global</h2>
         <div class="benefit-grid">
             <div class="benefit-card" data-reveal>
                 <div class="benefit-icon"><i class="fas fa-route"></i></div>
@@ -54,6 +59,8 @@ require 'includes/header.php';   // also loads $services (includes/services-data
                 <h3>Skilled technicians</h3>
                 <p>A team of 15 technicians for computers, phones, TVs, printers, networks and CCTV.</p>
             </div>
+        </div>
+        </div>
         </div>
     </div>
 </section>

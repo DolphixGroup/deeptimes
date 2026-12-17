@@ -156,26 +156,37 @@
     .step-num { position: static; margin-bottom: 0.85rem; }
 }
 
-/* ---------- Hero with the workshop animation as a full-width background ----------
-   The animation is only 553px wide, so it is blurred and darkened behind the text
-   instead of being shown as a sharp picture. */
-.home-hero { position: relative; isolation: isolate; }
+/* ---------- Hero: sharp lab photo behind the text ---------- */
+.home-hero { position: relative; isolation: isolate; padding: 6.5rem 0 3.5rem; }
 .home-hero-media {
     position: absolute; inset: 0; z-index: -1;
     border-radius: 0; border: 0; box-shadow: none; overflow: hidden;
 }
-.home-hero-media picture { display: block; height: 100%; }
-.home-hero-media img {
-    width: 100%; height: 100%; object-fit: cover;
-    filter: blur(5px) saturate(1.1);
-    transform: scale(1.08);                 /* hide the soft blurred edge */
-}
-.home-hero-media::after {                   /* navy overlay keeps the white text readable */
+.home-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: none; transform: none; }
+.home-hero-media::after {                   /* navy shade keeps the white text readable */
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(10,37,64,0.92) 0%, rgba(10,37,64,0.75) 55%, rgba(10,37,64,0.45) 100%);
+    background: linear-gradient(90deg, rgba(10,37,64,0.94) 0%, rgba(10,37,64,0.78) 50%, rgba(10,37,64,0.35) 100%);
 }
 .home-hero-grid { grid-template-columns: 1fr !important; }
 .home-hero-text { max-width: 640px; }
-.home-hero { padding: 6.5rem 0 3.5rem; }
+@media (max-width: 767px) {
+    .home-hero-media::after { background: linear-gradient(180deg, rgba(10,37,64,0.9) 0%, rgba(10,37,64,0.8) 100%); }
+}
 @media (min-width: 768px) { .home-hero { padding: 8rem 0 5rem; } }
 @media (min-width: 1024px) { .home-hero { padding: 9rem 0 6rem; } }
+
+/* ---------- Benefits: workshop animation at its real size (553px) beside the cards ---------- */
+.benefits-layout { display: grid; gap: 1.75rem; align-items: center; }
+.benefits-media { max-width: 553px; margin: 0 auto; width: 100%; }
+.benefits-media img {
+    width: 100%; height: auto; display: block; border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(10,37,64,0.18);
+}
+.benefits-title { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 1rem; }
+@media (min-width: 1024px) {
+    .benefits-layout { grid-template-columns: minmax(0, 553px) 1fr; gap: 3rem; }
+    .benefits-layout .benefit-grid { grid-template-columns: 1fr; gap: 12px; }
+    .benefits-layout .benefit-card { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; padding: 1.1rem 1.25rem; }
+    .benefits-layout .benefit-icon { grid-row: span 2; margin-bottom: 0; }
+    .benefits-title { font-size: 2rem; }
+}
