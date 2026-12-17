@@ -1,0 +1,192 @@
+/* ============================================
+   Home page (index.php) — mobile-first.
+   Uses the colour variables from style.css.
+   ============================================ */
+
+.visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.home-section { padding: 3.5rem 0; }
+.home-section-alt { background: var(--bg-alt); }
+.home-heading { text-align: center; max-width: 640px; margin: 0 auto 2rem; }
+.home-heading h2 { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+.home-heading p { margin-top: 0.5rem; color: var(--text-light); }
+
+/* ---------- 1. Hero ---------- */
+.home-hero {
+    padding: 6.5rem 0 3rem;                     /* room for the fixed navbar */
+    background:
+        radial-gradient(1000px 500px at 90% -10%, rgba(0,112,243,0.35), transparent 60%),
+        linear-gradient(160deg, var(--primary) 0%, #0d2f52 100%);
+    color: #fff;
+    overflow: hidden;
+}
+.home-hero-grid { display: grid; gap: 2rem; align-items: center; }
+.home-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;
+    color: #bfdbfe; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 1rem;
+}
+.home-hero h1 { font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; }
+.home-hero-points { list-style: none; margin: 1.25rem 0 1.75rem; display: grid; gap: 8px; }
+.home-hero-points li { display: flex; gap: 10px; align-items: baseline; color: rgba(255,255,255,0.88); font-size: 1rem; }
+.home-hero-points i { color: #4ade80; font-size: 0.85rem; }
+.home-hero-actions { display: flex; flex-direction: column; gap: 12px; }
+.home-hero-actions .btn { justify-content: center; }
+.home-hero-media img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ---------- 2. Benefits ---------- */
+.home-benefits { padding-top: 2.5rem; }
+.benefit-grid { display: grid; gap: 16px; }
+.benefit-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(10,37,64,0.05);
+}
+.benefit-icon {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-light); color: var(--accent); font-size: 1.25rem; margin-bottom: 0.9rem;
+}
+.benefit-card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.35rem; }
+.benefit-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; }
+
+/* ---------- 3. Services ---------- */
+.home-services { display: grid; gap: 14px; }
+.home-service {
+    display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 2px; align-items: start;
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.25rem;
+    color: var(--text); box-shadow: 0 2px 12px rgba(10,37,64,0.04);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.home-service:hover, .home-service:focus-visible {
+    transform: translateY(-3px); border-color: #bfdbfe; color: var(--text);
+    box-shadow: 0 12px 30px rgba(10,37,64,0.10);
+}
+.home-service-icon {
+    grid-row: span 3; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-light); color: var(--accent); font-size: 1.2rem;
+}
+.home-service-name { font-weight: 700; color: var(--primary); font-size: 1.02rem; }
+.home-service-desc { color: var(--text-light); font-size: 0.9rem; line-height: 1.55; }
+.home-service-more { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
+.home-service-more i { font-size: 0.75rem; margin-left: 4px; transition: transform .2s ease; }
+.home-service:hover .home-service-more i { transform: translateX(3px); }
+
+/* ---------- 4. How it works ---------- */
+.home-steps { list-style: none; display: grid; gap: 14px; counter-reset: none; }
+.home-steps li {
+    position: relative; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+}
+.step-num {
+    position: absolute; left: 1.25rem; top: 1.2rem; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 800;
+}
+.home-steps h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.25rem; }
+.home-steps p { color: var(--text-light); font-size: 0.93rem; line-height: 1.6; }
+
+/* ---------- 5. Stats ---------- */
+.home-stats { background: var(--primary); color: #fff; padding: 2.25rem 0; }
+.home-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+.home-stat-num { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.home-stat-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+/* ---------- 6. Brands ---------- */
+.home-brands { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 28px; }
+.home-brands img {
+    width: 84px; height: 32px; object-fit: contain;      /* same box for every logo, wide or square */
+    filter: grayscale(100%); opacity: 0.6;
+    transition: filter .25s ease, opacity .25s ease;
+}
+.home-brands img:hover { filter: none; opacity: 1; }
+.brands-note { margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--text-light); }
+
+/* ---------- 7. Reviews ---------- */
+.home-reviews { display: grid; gap: 16px; }
+.review-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin: 0; }
+.review-stars { color: #f59e0b; letter-spacing: 2px; margin-bottom: 0.5rem; }
+.review-card blockquote { margin: 0 0 0.75rem; color: var(--text); line-height: 1.6; }
+.review-card figcaption { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+
+/* ---------- 8. FAQ ---------- */
+.home-faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.home-faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+.home-faq summary {
+    cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.25rem; position: relative;
+    font-weight: 600; color: var(--primary); border-radius: 12px;
+}
+.home-faq summary::-webkit-details-marker { display: none; }
+.home-faq summary::after {
+    content: '+'; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%);
+    font-size: 1.4rem; font-weight: 400; color: var(--accent); transition: transform .2s ease;
+}
+.home-faq details[open] summary::after { content: '−'; }
+.home-faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.home-faq details p { padding: 0 1.25rem 1.1rem; color: var(--text-light); line-height: 1.65; }
+
+/* ---------- 9. Quote form + contact ---------- */
+.home-quote-grid { display: grid; gap: 2rem; }
+.home-quote-form {
+    background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+.home-quote-form h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.home-quote-intro { color: var(--text-light); margin: 0.25rem 0 1.25rem; }
+.home-quote-form .form-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+.home-quote-form .form-message:empty { display: none; }
+.home-contact-list { list-style: none; display: grid; gap: 14px; margin-bottom: 1.25rem; }
+.home-contact-list li { display: flex; gap: 14px; align-items: flex-start; line-height: 1.55; font-size: 0.95rem; color: var(--text); }
+.home-contact-list i {
+    flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--accent-light); color: var(--accent);
+}
+.nowrap { white-space: nowrap; }
+.home-contact-list strong { display: block; color: var(--primary); font-size: 0.9rem; }
+.home-map iframe { width: 100%; height: 260px; border: 0; border-radius: 16px; display: block; }
+
+/* Spam trap field: off-screen for people, still filled in by bots */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Scroll-in animation (only with JS, only if motion is OK) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-service, .home-service-more i, .home-brands img { transition: none; }
+}
+
+/* ---------- Tablet (768px+) ---------- */
+@media (min-width: 768px) {
+    .home-section { padding: 4.5rem 0; }
+    .home-heading h2 { font-size: 2rem; }
+    .home-hero h1 { font-size: 2.5rem; }
+    .home-hero-actions { flex-direction: row; flex-wrap: wrap; }
+    .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+    .home-services { grid-template-columns: repeat(2, 1fr); }
+    .home-steps { grid-template-columns: repeat(2, 1fr); }
+    .home-stat-num { font-size: 2.5rem; }
+    .home-brands img { width: 104px; height: 38px; }
+    .home-reviews { grid-template-columns: repeat(3, 1fr); }
+    .home-quote-form { padding: 2rem; }
+    .home-quote-form .form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Desktop (1024px+) ---------- */
+@media (min-width: 1024px) {
+    .home-hero { padding: 8rem 0 4.5rem; }
+    .home-hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
+    .home-hero h1 { font-size: 3rem; }
+    .home-services { grid-template-columns: repeat(4, 1fr); }
+    .home-service { grid-template-columns: 1fr; padding: 1.5rem; }
+    .home-service-icon { grid-row: auto; margin-bottom: 0.75rem; }
+    .home-steps { grid-template-columns: repeat(4, 1fr); }
+    .home-steps li { padding: 1.5rem; }
+    .step-num { position: static; margin-bottom: 0.85rem; }
+    .home-quote-grid { grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: start; }
+    .home-map iframe { height: 300px; }
+}

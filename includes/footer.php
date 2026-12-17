@@ -4,7 +4,7 @@
             <div class="footer-col">
                 <div class="footer-brand">
                     <a href="index.php" class="logo-link">
-                        <img src="assets/images/logo/logo.png" alt="DeepTimes Global" class="logo-img" width="200" height="60" loading="lazy">
+                        <img src="assets/images/logo/logo.png" alt="Deeptimes Global" class="logo-img" width="200" height="60" loading="lazy">
                         <div class="logo-text">
                             <span class="logo-taglin">Professional repair services for all your electronic devices. Fast, reliable, and affordable — serving Kigali and beyond.</span>
             </div>
@@ -14,14 +14,9 @@
             <div class="footer-col">
     <h4>Services</h4>
     <ul class="footer-services-list">
-        <li><a href="service-computer.php">Computer Repair</a></li>
-        <li><a href="service-phone.php">Phone Repair</a></li>
-        <li><a href="service-tv.php">TV Repair</a></li>
-        <li  class="footer-service-hidden"><a href="service-tablet.php">Tablet Repair</a></li>
-        <li class="footer-service-hidden"><a href="service-printer.php">Printer Repair</a></li>
-        <li class="footer-service-hidden"><a href="service-projector.php">Projector Repair</a></li>
-        <li class="footer-service-hidden"><a href="service-network.php">Network Devices</a></li>
-        <li class="footer-service-hidden"><a href="service-camera.php">CCTV Camera Installation</a></li>
+<?php foreach ($services as $i => $svc): ?>
+        <li<?php if ($i >= 4) echo ' class="footer-service-hidden"'; ?>><a href="<?php echo $svc['url']; ?>"><?php echo $svc['name']; ?></a></li>
+<?php endforeach; ?>
     </ul>
     <button class="footer-toggle-btn" onclick="toggleFooterServices(this)" aria-expanded="false">
         View More <i class="fas fa-chevron-down"></i>
@@ -56,7 +51,7 @@
     </div>
 </footer>
 
-<a href="https://wa.me/<?php echo COMPANY_WHATSAPP; ?>" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+<a href="<?php echo WHATSAPP_LINK; ?>" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
 </a>
 

@@ -1,5 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) session_start();
+// The page starts the session (before any output) when it needs one.
+if (session_status() !== PHP_SESSION_ACTIVE) return;
 
 if (!empty($_SESSION['form_feedback'])):
     $fb = $_SESSION['form_feedback'];

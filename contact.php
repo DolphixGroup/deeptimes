@@ -1,5 +1,5 @@
 <?php session_start(); ?>
-<?php $page_title = 'Contact Us & Request a Free Quote'; $page_desc = 'Call, WhatsApp or send us your device problem for a free repair quote. DeepTimes Global, Kigali, Rwanda. Open Monday to Saturday.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Contact Us & Request a Free Quote'; $page_desc = 'Call, WhatsApp or send us your device problem for a free repair quote. Deeptimes Global, Kigali, Rwanda. Open Monday to Saturday.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">
@@ -73,6 +73,7 @@
             <p>Fill out the form and we'll respond within 24 hours.</p>
             <form action="send-quote.php" method="POST" enctype="multipart/form-data" class="quote-form" id="quoteForm">
                 <?php include 'includes/form-feedback.php'; ?>
+                <div class="hp-field" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name">Full Name *</label>
@@ -97,6 +98,7 @@
                             <option value="Printer">Printer</option>
                             <option value="Projector">Projector</option>
                             <option value="Network Device">Network Device</option>
+                            <option value="CCTV / Camera">CCTV / Camera</option>
                             <option value="Other">Other</option>
                         </select>
                     </div>

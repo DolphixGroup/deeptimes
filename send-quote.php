@@ -1,4 +1,11 @@
 <?php
+/*
+ * Quote request handler, used by the forms on the home page and the contact page.
+ * - Sent by js/main.js (fetch, Accept: application/json): replies with JSON {success, message}.
+ * - Sent without JavaScript: redirects back to the form with a message in the session.
+ * Local testing: run the server with DT_MAIL_DRYRUN=/some/folder and emails are written
+ * there as .eml files instead of being sent.
+ */
 session_start();
 require_once 'config.php';
 require_once 'vendor/autoload.php';
@@ -6,46 +13,28 @@ require_once 'vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: contact.php');
+$wants_json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+// Where to send people back to (non-JavaScript fallback). Only known forms allowed.
+$return_to = ($_POST['return'] ?? '') === 'home' ? 'index.php#quote' : 'contact.php#quote-form';
+
+function respond(bool $ok, array $messages, string $return_to, bool $wants_json): void
+{
+    if ($wants_json) {
+        header('Content-Type: application/json; charset=utf-8');
+        http_response_code($ok ? 200 : 422);
+        echo json_encode(['success' => $ok, 'message' => implode(' ', $messages)]);
+    } else {
+        $_SESSION['form_feedback'] = ['type' => $ok ? 'success' : 'error', 'messages' => $messages];
+        if ($ok) unset($_SESSION['form_data']); else $_SESSION['form_data'] = $_POST;
+        header('Location: ' . $return_to);
+    }
     exit;
 }
 
-// Validation
-$errors = [];
-$name    = trim($_POST['name'] ?? '');
-$email   = trim($_POST['email'] ?? '');
-$phone   = trim($_POST['phone'] ?? '');
-$device  = trim($_POST['device'] ?? '');
-$problem = trim($_POST['problem'] ?? '');
-
-if ($name === '')    $errors[] = 'Name is required.';
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'A valid email is required.';
-if ($phone === '')   $errors[] = 'Phone number is required.';
-if ($device === '')  $errors[] = 'Please select a device type.';
-if ($problem === '') $errors[] = 'Please describe the problem.';
-
-if (!empty($errors)) {
-    $_SESSION['form_feedback'] = ['type' => 'error', 'messages' => $errors];
-    $_SESSION['form_data'] = $_POST;
-    header('Location: contact.php#quote-form');
-    exit;
-}
-
-// Handle file upload
-$attachmentPath = '';
-$attachmentName = '';
-if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-    $uploadDir = 'uploads/';
-    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
-    $attachmentName = basename($_FILES['image']['name']);
-    $attachmentPath = $uploadDir . time() . '_' . $attachmentName;
-    move_uploaded_file($_FILES['image']['tmp_name'], $attachmentPath);
-}
-
-// --- Send Admin Email ---
-try {
+function make_mailer(): PHPMailer
+{
     $mail = new PHPMailer(true);
+    $mail->CharSet    = 'UTF-8';
     $mail->isSMTP();
     $mail->Host       = SMTP_HOST;
     $mail->SMTPAuth   = true;
@@ -53,80 +42,125 @@ try {
     $mail->Password   = SMTP_PASS;
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = SMTP_PORT;
-
     $mail->setFrom(SMTP_FROM, SMTP_FROM_NAME);
-    $mail->addAddress(COMPANY_EMAIL);
-    $mail->addReplyTo($email, $name);
+    return $mail;
+}
 
-    $mail->isHTML(true);
-    $mail->Subject = "New Quote Request — $device";
-    $mail->Body = "
-        <h2 style='color:#1a56db;'>New Quote Request</h2>
-        <table style='border-collapse:collapse;width:100%;max-width:600px;'>
-            <tr><td style='padding:8px;border:1px solid #ddd;font-weight:bold;'>Name</td><td style='padding:8px;border:1px solid #ddd;'>$name</td></tr>
-            <tr><td style='padding:8px;border:1px solid #ddd;font-weight:bold;'>Email</td><td style='padding:8px;border:1px solid #ddd;'>$email</td></tr>
-            <tr><td style='padding:8px;border:1px solid #ddd;font-weight:bold;'>Phone</td><td style='padding:8px;border:1px solid #ddd;'>$phone</td></tr>
-            <tr><td style='padding:8px;border:1px solid #ddd;font-weight:bold;'>Device</td><td style='padding:8px;border:1px solid #ddd;'>$device</td></tr>
-            <tr><td style='padding:8px;border:1px solid #ddd;font-weight:bold;'>Problem</td><td style='padding:8px;border:1px solid #ddd;'>" . nl2br(htmlspecialchars($problem)) . "</td></tr>
-        </table>
-    ";
-
-    if ($attachmentPath) $mail->addAttachment($attachmentPath, $attachmentName);
+function deliver(PHPMailer $mail): void
+{
+    $dir = getenv('DT_MAIL_DRYRUN');
+    if ($dir) {                      // local testing only: save instead of sending
+        $mail->preSend();
+        file_put_contents(rtrim($dir, '/') . '/' . microtime(true) . '.eml', $mail->getSentMIMEMessage());
+        return;
+    }
     $mail->send();
-}  catch (Exception $e) {
-    echo "Mailer Error: " . $mail->ErrorInfo;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: contact.php');
     exit;
 }
 
-// --- Send Confirmation to User ---
+// Spam trap: real people never see or fill the "website" field.
+if (trim($_POST['website'] ?? '') !== '') {
+    respond(true, ['Thank you! We will get back to you within 24 hours.'], $return_to, $wants_json);
+}
+
+$name    = trim($_POST['name'] ?? '');
+$email   = trim($_POST['email'] ?? '');
+$phone   = trim($_POST['phone'] ?? '');
+$device  = trim($_POST['device'] ?? '');
+$problem = trim($_POST['problem'] ?? '');
+
+$errors = [];
+if ($name === '')                                                 $errors[] = 'Please enter your name.';
+if ($phone === '' && $email === '')                               $errors[] = 'Please give a phone number or email so we can reply.';
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))  $errors[] = 'Please check your email address.';
+if ($device === '')                                               $errors[] = 'Please choose a device type.';
+if ($problem === '')                                              $errors[] = 'Please describe the problem.';
+if (mb_strlen($name) > 100 || mb_strlen($phone) > 30 || mb_strlen($device) > 50 || mb_strlen($problem) > 5000) {
+    $errors[] = 'Some answers are too long.';
+}
+
+// Optional photo: images only, max 5 MB, attached straight from PHP's temp file (never stored on the site).
+$attachment = null;
+if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+    $f = $_FILES['image'];
+    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/heic' => 'heic'];
+    $type = $f['error'] === UPLOAD_ERR_OK ? (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) : '';
+    if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] > 5 * 1024 * 1024) {
+        $errors[] = 'The photo could not be uploaded. Please use an image under 5 MB.';
+    } elseif (!isset($allowed[$type])) {
+        $errors[] = 'Please upload a photo (JPG, PNG, WebP, GIF or HEIC).';
+    } else {
+        $attachment = [$f['tmp_name'], 'device-photo.' . $allowed[$type]];
+    }
+}
+
+if ($errors) respond(false, $errors, $return_to, $wants_json);
+
+$h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+$cell = "padding:8px;border:1px solid #ddd;";
+
+// --- Email to the business ---
 try {
-    $confirm = new PHPMailer(true);
-    $confirm->isSMTP();
-    $confirm->Host       = SMTP_HOST;
-    $confirm->SMTPAuth   = true;
-    $confirm->Username   = SMTP_USER;
-    $confirm->Password   = SMTP_PASS;
-    $confirm->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $confirm->Port       = SMTP_PORT;
+    $mail = make_mailer();
+    $mail->addAddress(COMPANY_EMAIL);
+    if ($email !== '') $mail->addReplyTo($email, $name);
+    $mail->isHTML(true);
+    $mail->Subject = 'New Quote Request — ' . $device;
+    $mail->Body = "
+        <h2 style='color:#1a56db;'>New Quote Request</h2>
+        <table style='border-collapse:collapse;width:100%;max-width:600px;'>
+            <tr><td style='{$cell}font-weight:bold;'>Name</td><td style='$cell'>{$h($name)}</td></tr>
+            <tr><td style='{$cell}font-weight:bold;'>Phone</td><td style='$cell'>" . ($phone !== '' ? $h($phone) : '—') . "</td></tr>
+            <tr><td style='{$cell}font-weight:bold;'>Email</td><td style='$cell'>" . ($email !== '' ? $h($email) : '—') . "</td></tr>
+            <tr><td style='{$cell}font-weight:bold;'>Device</td><td style='$cell'>{$h($device)}</td></tr>
+            <tr><td style='{$cell}font-weight:bold;'>Problem</td><td style='$cell'>" . nl2br($h($problem)) . "</td></tr>
+        </table>";
+    $mail->AltBody = "Name: $name\nPhone: $phone\nEmail: $email\nDevice: $device\n\n$problem";
+    if ($attachment) $mail->addAttachment($attachment[0], $attachment[1]);
+    deliver($mail);
+} catch (Exception $e) {
+    error_log('Quote form: business email failed: ' . $e->getMessage());
+    respond(false, ['Sorry, your request could not be sent. Please call or WhatsApp us on ' . COMPANY_PHONE . '.'], $return_to, $wants_json);
+}
 
-    $confirm->setFrom(SMTP_FROM, SMTP_FROM_NAME);
-    $confirm->addAddress($email, $name);
-    $confirm->addReplyTo(COMPANY_PUBLIC_EMAIL, COMPANY_NAME);
-
-    $confirm->isHTML(true);
-    $confirm->Subject = "We received your quote request — " . COMPANY_NAME;
-    $confirm->Body = "
+// --- Confirmation to the customer (only if they gave an email; a failure here is not fatal) ---
+if ($email !== '') {
+    try {
+        $confirm = make_mailer();
+        $confirm->addAddress($email, $name);
+        $confirm->addReplyTo(COMPANY_PUBLIC_EMAIL, COMPANY_NAME);
+        $confirm->isHTML(true);
+        $confirm->Subject = 'We received your quote request — ' . COMPANY_NAME;
+        $confirm->Body = "
         <div style='font-family:Arial,sans-serif;max-width:600px;margin:auto;'>
             <div style='background:#1a56db;padding:20px;text-align:center;'>
-                <h1 style='color:#fff;margin:0;'>DeepTimes Global</h1>
+                <h1 style='color:#fff;margin:0;'>" . $h(COMPANY_NAME) . "</h1>
             </div>
             <div style='padding:30px;background:#f9fafb;'>
-                <h2 style='color:#1a56db;'>Thank you, $name!</h2>
-                <p>We've received your repair quote request for your <strong>$device</strong>. Our team will review the details and get back to you within <strong>24 hours</strong>.</p>
+                <h2 style='color:#1a56db;'>Thank you, {$h($name)}!</h2>
+                <p>We've received your repair quote request for your <strong>{$h($device)}</strong>. Our team will review the details and get back to you within <strong>24 hours</strong>.</p>
                 <h3 style='color:#333;'>Your Request Summary:</h3>
                 <ul style='line-height:1.8;'>
-                    <li><strong>Device:</strong> $device</li>
-                    <li><strong>Problem:</strong> " . htmlspecialchars($problem) . "</li>
+                    <li><strong>Device:</strong> {$h($device)}</li>
+                    <li><strong>Problem:</strong> " . nl2br($h($problem)) . "</li>
                 </ul>
                 <p>If you need urgent assistance, contact us directly:</p>
                 <p>📞 " . COMPANY_PHONE . "<br>📧 " . COMPANY_PUBLIC_EMAIL . "</p>
             </div>
             <div style='background:#1e293b;color:#94a3b8;padding:15px;text-align:center;font-size:13px;'>
-                © " . date('Y') . " " . COMPANY_NAME . ". All rights reserved.
+                © " . date('Y') . ' ' . $h(COMPANY_NAME) . ". All rights reserved.
             </div>
-        </div>
-    ";
-    $confirm->send();
-} catch (Exception $e) {
-   die("Mailer Error: " . $confirm->ErrorInfo);
+        </div>";
+        deliver($confirm);
+    } catch (Exception $e) {
+        error_log('Quote form: confirmation email failed: ' . $e->getMessage());
+    }
 }
 
-// Clean up upload
-if ($attachmentPath && file_exists($attachmentPath)) unlink($attachmentPath);
-
-// Success
-$_SESSION['form_feedback'] = ['type' => 'success', 'messages' => ['Your quote request has been sent successfully! Check your email for a confirmation.']];
-unset($_SESSION['form_data']);
-header('Location: contact.php#quote-form');
-exit;
-?>
+respond(true, [$email !== ''
+    ? 'Thank you! Your request has been sent. Check your email for a confirmation; we will reply within 24 hours.'
+    : 'Thank you! Your request has been sent. We will contact you within 24 hours.'], $return_to, $wants_json);

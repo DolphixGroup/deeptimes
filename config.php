@@ -1,5 +1,5 @@
 <?php
-define('COMPANY_NAME', 'DeepTimes Global');
+define('COMPANY_NAME', 'Deeptimes Global');
 // Inbox that receives quote requests from the website form
 define('COMPANY_EMAIL', 'deeptimeglobalsu@gmail.com');
 // Address shown to customers on the site and in emails (forwards to COMPANY_EMAIL)
@@ -8,6 +8,16 @@ define('COMPANY_PHONE', '+250 783309626');
 define('COMPANY_WHATSAPP', '250783309626');
 define('COMPANY_ADDRESS', 'Kigali, Rwanda');
 define('SITE_URL', 'https://deeptimesglobal.com');
+// TODO: add the street address when ready, e.g. 'KN 4 Ave, Kigali' (shown on the home page)
+define('COMPANY_STREET', '');
+define('COMPANY_HOURS', [
+    ['Monday – Saturday', '9:00 AM – 6:00 PM'],
+    ["Umuganda day", '2:00 PM – 6:00 PM'],
+    ['Sunday', 'Closed'],
+]);
+// Prefilled WhatsApp message for the "Chat on WhatsApp" buttons
+define('WHATSAPP_MESSAGE', "Hello Deeptimes Global, I'd like a quote for a repair.");
+define('WHATSAPP_LINK', 'https://wa.me/' . COMPANY_WHATSAPP . '?text=' . rawurlencode(WHATSAPP_MESSAGE));
 define('GA_MEASUREMENT_ID', 'G-JGPLJZHL5Q'); // Google Analytics (same tag as the live site)
 
 // Social profiles (footer icons and Google business data)
@@ -23,5 +33,5 @@ define('SMTP_PORT', 587);
 define('SMTP_USER', 'deeptimeglobalsu@gmail.com');
 define('SMTP_PASS', 'ovkb yqbn lhda mezj');
 define('SMTP_FROM', 'deeptimeglobalsu@gmail.com');
-define('SMTP_FROM_NAME', 'DeepTimes Global');
+define('SMTP_FROM_NAME', 'Deeptimes Global');
 ?>

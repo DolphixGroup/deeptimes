@@ -1,4 +1,4 @@
-<?php $page_title = 'About Us'; $page_desc = 'DeepTimes Global is an electronics repair company in Kigali, Rwanda, fixing computers, phones, TVs, printers and network equipment.'; require 'includes/header.php'; ?>
+<?php $page_title = 'About Us'; $page_desc = 'Deeptimes Global is an electronics repair company in Kigali, Rwanda, fixing computers, phones, TVs, printers and network equipment.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

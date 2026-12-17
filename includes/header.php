@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config.php';
+$services = require __DIR__ . '/services-data.php';
 
 $page_slug   = basename($_SERVER['SCRIPT_NAME'], '.php');
 // Clean URL: the live server redirects /page.php to /page
@@ -14,6 +15,7 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
     <title><?php echo $e($full_title); ?></title>
     <meta name="description" content="<?php echo $e($description); ?>">
     <meta name="keywords" content="repair services Rwanda, computer repair Kigali, phone repair, TV repair, tablet repair, printer repair, projector repair, network repair">
@@ -30,7 +32,7 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <meta property="og:image" content="<?php echo $e($share_image); ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="DeepTimes Global: computer, phone and electronics repair in Kigali">
+    <meta property="og:image:alt" content="Deeptimes Global: computer, phone and electronics repair in Kigali">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@deeptimesglobal">
     <!-- <link rel="icon" type="image/png" href="assets/images/log.png"> -->
@@ -41,6 +43,7 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <?php if (!empty($preload_image)): ?><link rel="preload" as="image" href="<?php echo $preload_image; ?>" fetchpriority="high"><?php endif; ?>
     <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/../css/style.css'); ?>">
+    <?php if (!empty($extra_css)): ?><link rel="stylesheet" href="<?php echo $extra_css; ?>?v=<?php echo filemtime(__DIR__ . '/../' . $extra_css); ?>"><?php endif; ?>
     <link rel="stylesheet" href="css/form-feedback.css?v=<?php echo @filemtime(__DIR__ . '/../css/form-feedback.css'); ?>">
     <script src="/js/main.js?v=<?php echo filemtime(__DIR__ . '/../js/main.js'); ?>" defer></script>
 <?php if (in_array($page_slug, ['index', 'contact'], true)): ?>
@@ -85,13 +88,13 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 <nav class="navbar" id="navbar">
     <div class="container nav-container">
         <a href="index.php" class="logo-link">
-            <img src="assets/images/logo/logo.png" alt="Deeptimes Global" class="logo-img">
+            <img src="assets/images/logo/logo.png" alt="Deeptimes Global" class="logo-img" width="200" height="60">
             <div class="logo-text">
                 <!-- <span class="logo-name">Deeptimes <span class="logo-accent">Global</span></span> -->
                 <span class="logo-tagline">Electronics Repair &amp; IT Services</span>
             </div>
         </a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
             <span class="hamburger"></span>
         </button>
         <ul class="nav-links" id="navLinks">
@@ -99,14 +102,9 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <li class="dropdown">
                 <a href="services.php" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
                 <ul class="dropdown-menu">
-                    <li><a href="service-computer.php"><i class="fas fa-laptop"></i> Computer Repair</a></li>
-                    <li><a href="service-phone.php"><i class="fas fa-mobile-alt"></i> Phone Repair</a></li>
-                    <li><a href="service-tv.php"><i class="fas fa-tv"></i> TV Repair</a></li>
-                    <li><a href="service-tablet.php"><i class="fas fa-tablet-alt"></i> Tablet Repair</a></li>
-                    <li><a href="service-printer.php"><i class="fas fa-print"></i> Printer Repair</a></li>
-                    <li><a href="service-projector.php"><i class="fas fa-video"></i> Projector Repair</a></li>
-                    <li><a href="service-network.php"><i class="fas fa-network-wired"></i> Network Device Repair</a></li>
-                     <li><a href="service-camera.php"><i class="fas fa-network-wired"></i>Camera Configuration</a></li>
+<?php foreach ($services as $svc): ?>
+                    <li><a href="<?php echo $svc['url']; ?>"><i class="fas <?php echo $svc['icon']; ?>"></i> <?php echo $svc['name']; ?></a></li>
+<?php endforeach; ?>
                 </ul>
             </li>
             <li><a href="about.php">About</a></li>

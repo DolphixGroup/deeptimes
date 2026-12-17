@@ -1,26 +1,32 @@
-// ===== Mobile Navigation =====
-(function () {
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navLinks = document.getElementById('navLinks');
+// Deeptimes Global — site script (loaded once, deferred, from includes/header.php)
 
-    if (mobileToggle && navLinks) {
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileToggle.classList.toggle('active');
-        });
-    }
-})();
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Close mobile menu on link click
-document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.innerWidth <= 768 && navLinks) {
-            navLinks.classList.remove('active');
-        }
+// ===== Mobile navigation =====
+const navbar = document.getElementById('navbar');
+const navLinks = document.getElementById('navLinks');
+const mobileToggle = document.getElementById('mobileToggle');
+
+if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('active');
+        mobileToggle.classList.toggle('active', open);
+        mobileToggle.setAttribute('aria-expanded', open);
     });
-});
 
-// ===== Dropdown (mobile only) =====
+    // Close the mobile menu after choosing a link
+    navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+}
+
+// ===== Services dropdown (tap to open on mobile) =====
 document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
     toggle.addEventListener('click', (e) => {
         if (window.innerWidth <= 768) {
@@ -30,75 +36,11 @@ document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
     });
 });
 
-// ===== Navbar scroll =====
-window.addEventListener('scroll', () => {
-    if (navbar) {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-    }
-});
-
-// ===== Hero Slider =====
-const slides = document.querySelectorAll('.slide');
-const dotsContainer = document.getElementById('sliderDots');
-let currentSlide = 0;
-let sliderInterval;
-
-if (slides.length && dotsContainer) {
-
-    slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.classList.add('slider-dot');
-        if (i === 0) dot.classList.add('active');
-
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
-    });
-
-    // Slides 2+ carry their photo in data-bg so they don't slow the first screen.
-    function loadSlideBg(slide) {
-        if (slide && slide.dataset.bg) {
-            slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
-            delete slide.dataset.bg;
-        }
-    }
-    function loadAllSlideBgs() { slides.forEach(loadSlideBg); }
-    if (document.readyState === 'complete') loadAllSlideBgs();
-    else window.addEventListener('load', loadAllSlideBgs);
-
-    function goToSlide(index) {
-        loadSlideBg(slides[(index + slides.length) % slides.length]);
-        slides[currentSlide].classList.remove('active');
-        document.querySelectorAll('.slider-dot')[currentSlide]?.classList.remove('active');
-
-        currentSlide = (index + slides.length) % slides.length;
-
-        slides[currentSlide].classList.add('active');
-        document.querySelectorAll('.slider-dot')[currentSlide]?.classList.add('active');
-    }
-
-    function nextSlide() {
-        goToSlide(currentSlide + 1);
-    }
-
-    function startAutoSlide() {
-        sliderInterval = setInterval(nextSlide, 5000);
-    }
-
-    // Arrows: move one slide and restart the timer so it doesn't jump right after a click
-    function restartAutoSlide() {
-        clearInterval(sliderInterval);
-        startAutoSlide();
-    }
-    document.querySelector('.slider-prev')?.addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
-        restartAutoSlide();
-    });
-    document.querySelector('.slider-next')?.addEventListener('click', () => {
-        nextSlide();
-        restartAutoSlide();
-    });
-
-    startAutoSlide();
+// ===== Navbar turns dark after scrolling =====
+if (navbar) {
+    const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
 // ===== Footer "View More" services =====
@@ -112,103 +54,89 @@ function toggleFooterServices(btn) {
         : 'View More <i class="fas fa-chevron-down"></i>';
 }
 
-// ===== Gallery =====
+// ===== Service page gallery =====
 function changeImg(el) {
     const main = document.getElementById('mainImg');
     if (!main) return;
-
     main.src = el.src;
-
-    document.querySelectorAll('.gallery-thumbs img').forEach(img =>
-        img.classList.remove('active')
-    );
-
+    document.querySelectorAll('.gallery-thumbs img').forEach(img => img.classList.remove('active'));
     el.classList.add('active');
 }
 
-// ===== Smooth Scroll =====
-document.querySelectorAll('a[href*="#"]').forEach(link => {
-    link.addEventListener('click', function (e) {
-        const id = this.getAttribute('href').split('#')[1];
-        const target = document.getElementById(id);
-
-        if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-        }
-    });
-});
-
-// ===== Counter Animation =====
+// ===== Scroll-in animation for [data-reveal] (CSS hides them only when motion is OK) =====
 (function () {
-    let counted = false;
-
-    const bar = document.querySelector('.stats-bar');
-    if (!bar) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !counted) {
-            counted = true;
-
-            document.querySelectorAll('.stat-item span[data-count]').forEach(el => {
-                const target = parseInt(el.dataset.count);
-                const suffix = el.dataset.suffix || '';
-                const duration = 1800;
-                const start = performance.now();
-
-                function update(now) {
-                    const progress = Math.min((now - start) / duration, 1);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-
-                    el.textContent = Math.floor(eased * target) + suffix;
-
-                    if (progress < 1) requestAnimationFrame(update);
-                }
-
-                requestAnimationFrame(update);
-            });
-
-            observer.disconnect();
-        }
-    }, { threshold: 0.3 });
-
-    observer.observe(bar);
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+    }
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
 })();
 
-// ===== Form =====
-const form = document.getElementById('quoteForm');
+// ===== Count-up on numbers. The real number is already in the HTML;
+//       this only animates up to it when it scrolls into view. =====
+(function () {
+    const nums = document.querySelectorAll('[data-count]');
+    if (!nums.length || reduceMotion || !('IntersectionObserver' in window)) return;
 
-if (form) {
-    form.addEventListener('submit', async function (e) {
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10);
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const duration = 1200;
+            (function step(now) {
+                const p = Math.min((now - start) / duration, 1);
+                el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target) + suffix;
+                if (p < 1) requestAnimationFrame(step);
+            })(start);
+        });
+    }, { threshold: 0.5 });
+    nums.forEach(el => io.observe(el));
+})();
+
+// ===== Quote forms (home, contact, quote page): send without leaving the page =====
+document.querySelectorAll('form.quote-form, #quoteForm').forEach(form => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
-
-        const msg = document.getElementById('formMessage');
+        const msg = form.querySelector('.form-message');
         const btn = form.querySelector('button[type="submit"]');
+        const label = btn.innerHTML;
 
         btn.disabled = true;
-        btn.textContent = 'Sending...';
+        btn.textContent = 'Sending…';
+        if (msg) { msg.textContent = ''; msg.className = 'form-message'; }
 
+        let data;
         try {
-            const res = await fetch('../send-quote.php', {
+            const res = await fetch('send-quote.php', {
                 method: 'POST',
-                body: new FormData(form)
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
             });
-
-            const data = await res.json();
-
-            msg.textContent = data.message;
-            msg.className = 'form-message ' + (data.success ? 'success' : 'error');
-
-            if (data.success) form.reset();
-
+            data = await res.json();
         } catch (err) {
-            console.error(err);
-            msg.textContent = 'An error occurred.';
-            msg.className = 'form-message error';
+            data = { success: false, message: 'Sorry, something went wrong. Please call or WhatsApp us instead.' };
         }
 
+        if (msg) {
+            msg.textContent = data.message;
+            msg.className = 'form-message ' + (data.success ? 'success' : 'error');
+        }
+        if (data.success) form.reset();
         btn.disabled = false;
-        btn.textContent = 'Submit Quote Request';
+        btn.innerHTML = label;
     });
-
-}
+});

@@ -6,7 +6,7 @@ require 'includes/header.php';
 
 <section class="page-hero">
     <div class="container">
-        <h1><i class="fas fa-video"></i> Camera Installation</h1>
+        <h1><i class="fas fa-camera"></i> CCTV &amp; Camera Installation</h1>
         <p>Professional CCTV installation and security solutions</p>
     </div>
 </section>

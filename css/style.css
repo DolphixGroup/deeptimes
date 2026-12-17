@@ -504,7 +504,7 @@ a:hover { color: var(--accent-hover); }
 .whatsapp-float {
     position: fixed; bottom: 24px; right: 24px; z-index: 999;
     width: 56px; height: 56px; border-radius: 50%;
-    background: #25d366; color: #fff; font-size: 1.6rem;
+    background: #15803d; color: #fff; font-size: 1.6rem;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: var(--transition);
 }
@@ -647,8 +647,8 @@ a:hover { color: var(--accent-hover); }
 
 /* CTA buttons */
 .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.btn-whatsapp { background: #25d366; color: #fff; }
-.btn-whatsapp:hover { background: #1ebe5a; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+.btn-whatsapp { background: #15803d; color: #fff; }
+.btn-whatsapp:hover { background: #166534; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
 @media (max-width: 480px) {
     .cta-buttons .btn { width: 100%; justify-content: center; }
 }
@@ -658,3 +658,10 @@ a:hover { color: var(--accent-hover); }
 .footer-col p a:hover { color: #fff; }
 
 .brands-note { margin-top: 18px; text-align: center; font-size: 0.8rem; color: var(--text-light); }
+
+/* Jump links land below the fixed header; no smooth scrolling if the visitor prefers less motion */
+[id] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
