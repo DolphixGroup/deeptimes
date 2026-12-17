@@ -14,6 +14,13 @@ require 'includes/header.php';   // also loads $services (includes/services-data
 
 <!-- 1. Hero -->
 <section class="home-hero">
+    <div class="home-hero-media" aria-hidden="true">
+        <picture>
+            <source srcset="assets/images/hero/workshop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp">
+            <source srcset="assets/images/hero/workshop.webp" type="image/webp">
+            <img src="assets/images/hero/workshop.gif" alt="" width="553" height="309" fetchpriority="high">
+        </picture>
+    </div>
     <div class="container home-hero-grid">
         <div class="home-hero-text">
             <p class="home-eyebrow"><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
@@ -23,13 +30,6 @@ require 'includes/header.php';   // also loads $services (includes/services-data
                 <li><i class="fas fa-check"></i> Updates while we fix your device</li>
                 <li><i class="fas fa-check"></i> Warranty, depending on device &amp; service</li>
             </ul>
-        </div>
-        <div class="home-hero-media">
-            <picture>
-                <source srcset="assets/images/hero/workshop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp">
-                <source srcset="assets/images/hero/workshop.webp" type="image/webp">
-                <img src="assets/images/hero/workshop.gif" alt="Deeptimes Global technicians repairing a laptop, a phone, a printer and a projector" width="553" height="309" fetchpriority="high">
-            </picture>
         </div>
     </div>
 </section>

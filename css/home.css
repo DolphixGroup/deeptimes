@@ -155,3 +155,27 @@
     .home-steps li { padding: 1.5rem; }
     .step-num { position: static; margin-bottom: 0.85rem; }
 }
+
+/* ---------- Hero with the workshop animation as a full-width background ----------
+   The animation is only 553px wide, so it is blurred and darkened behind the text
+   instead of being shown as a sharp picture. */
+.home-hero { position: relative; isolation: isolate; }
+.home-hero-media {
+    position: absolute; inset: 0; z-index: -1;
+    border-radius: 0; border: 0; box-shadow: none; overflow: hidden;
+}
+.home-hero-media picture { display: block; height: 100%; }
+.home-hero-media img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: blur(5px) saturate(1.1);
+    transform: scale(1.08);                 /* hide the soft blurred edge */
+}
+.home-hero-media::after {                   /* navy overlay keeps the white text readable */
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,37,64,0.92) 0%, rgba(10,37,64,0.75) 55%, rgba(10,37,64,0.45) 100%);
+}
+.home-hero-grid { grid-template-columns: 1fr !important; }
+.home-hero-text { max-width: 640px; }
+.home-hero { padding: 6.5rem 0 3.5rem; }
+@media (min-width: 768px) { .home-hero { padding: 8rem 0 5rem; } }
+@media (min-width: 1024px) { .home-hero { padding: 9rem 0 6rem; } }
