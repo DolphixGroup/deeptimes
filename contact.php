@@ -41,7 +41,7 @@
                     <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
                     <div>
                         <h3>WhatsApp</h3>
-                        <p><a href="https://wa.me/<?php echo COMPANY_WHATSAPP; ?>" target="_blank">Chat with us</a></p>
+                        <p><a href="<?php echo WHATSAPP_LINK; ?>" target="_blank" rel="noopener">Chat with us</a></p>
                     </div>
                 </div>
             </div>
@@ -49,20 +49,12 @@
     <h3>Office Hours</h3>
 
     <div class="hours-list">
+<?php foreach (COMPANY_HOURS as [$day, $time]): ?>
         <div class="hours-row">
-            <span>Monday - Saturday</span>
-            <span class="time">9:00 AM - 6:00 PM</span>
+            <span><?php echo $day; ?></span>
+            <span class="time<?php if ($time === 'Closed') echo ' closed'; ?>"><?php echo $time; ?></span>
         </div>
-
-        <div class="hours-row">
-            <span>Umuganda's day</span>
-            <span class="time">2:00 PM - 6:00 PM</span>
-        </div>
-
-        <div class="hours-row">
-            <span>Sunday</span>
-            <span class="time closed">Closed</span>
-        </div>
+<?php endforeach; ?>
     </div>
 </div>
 
@@ -77,15 +69,15 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                        <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name">
                     </div>
                     <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        <label for="email">Email <span class="label-note">(optional, for a confirmation)</span></label>
+                        <input type="email" id="email" name="email" maxlength="255" autocomplete="email" placeholder="your@email.com">
                     </div>
                     <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+250 7XX XXX XXX">
+                        <label for="phone">Phone or WhatsApp number *</label>
+                        <input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+250 7XX XXX XXX">
                     </div>
                     <div class="form-group">
                         <label for="device">Device Type *</label>
@@ -116,6 +108,40 @@
                 </button>
                 <div class="form-message" id="formMessage"></div>
             </form>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt faq-section" aria-labelledby="faq-title">
+    <div class="container">
+        <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+        <div class="faq-list">
+            <details>
+                <summary>Will I know the cost before the repair?</summary>
+                <p>Yes. After diagnosis we give you a quote, and nothing is repaired until you approve it.</p>
+            </details>
+            <details>
+                <summary>How long does a repair take?</summary>
+                <p>It depends on the fault. We keep you informed throughout, and you can follow your device's repair with us.</p>
+            </details>
+            <details>
+                <summary>What if I decide not to go ahead with the repair?</summary>
+                <p>No problem: you simply collect your device.</p>
+            </details>
+            <details>
+                <summary>What does the warranty cover?</summary>
+                <p>Our repairs come with a warranty. What it covers, and for how long, depends on the device and the service. Ask us about the terms for your repair.</p>
+            </details>
+            <?php /* TODO: "Do you offer pickup/delivery?" — add once you've decided the answer. */ ?>
+            <details>
+                <summary>Which devices and brands do you repair?</summary>
+                <p>Computers and laptops, phones, tablets, TVs, printers, projectors and network devices, plus CCTV installation, for all major brands.</p>
+            </details>
+            <details>
+                <summary>What are your opening hours?</summary>
+                <p><?php foreach (COMPANY_HOURS as [$day, $time]) echo $day . ': <span class="nowrap">' . $time . '</span><br>'; ?></p>
+            </details>
         </div>
     </div>
 </section>

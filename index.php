@@ -1,8 +1,4 @@
 <?php
-// Only resume a session if one exists (set by the no-JavaScript form fallback), so normal
-// visits stay cookie-free and cacheable.
-if (isset($_COOKIE[session_name()])) session_start();
-
 $page_title    = 'Computer & Phone Repair in Kigali';
 $page_desc     = 'Computer, laptop, phone, tablet, TV, printer and network repair in Kigali, Rwanda. Free quotes, quality parts and a warranty on repairs.';
 $preload_image = 'assets/images/hero/workshop.webp';
@@ -168,100 +164,5 @@ require 'includes/header.php';   // also loads $services (includes/services-data
     </div>
 </section>
 <?php endif; ?>
-
-<!-- 8. FAQ -->
-<section class="home-section home-section-alt" aria-labelledby="faq-title">
-    <div class="container home-faq-wrap">
-        <div class="home-heading">
-            <h2 id="faq-title">Frequently asked questions</h2>
-        </div>
-        <div class="home-faq">
-            <details>
-                <summary>Will I know the cost before the repair?</summary>
-                <p>Yes. After diagnosis we give you a quote, and nothing is repaired until you approve it.</p>
-            </details>
-            <details>
-                <summary>How long does a repair take?</summary>
-                <p>It depends on the fault. We keep you informed throughout, and you can follow your device's repair with us.</p>
-            </details>
-            <details>
-                <summary>What if I decide not to go ahead with the repair?</summary>
-                <p>No problem: you simply collect your device.</p>
-            </details>
-            <details>
-                <summary>What does the warranty cover?</summary>
-                <p>Our repairs come with a warranty. What it covers, and for how long, depends on the device and the service. Ask us about the terms for your repair.</p>
-            </details>
-            <?php /* TODO: "Do you offer pickup/delivery?" — add once you've decided the answer. */ ?>
-            <details>
-                <summary>Which devices and brands do you repair?</summary>
-                <p>Computers and laptops, phones, tablets, TVs, printers, projectors and network devices, plus CCTV installation, for all major brands.</p>
-            </details>
-            <details>
-                <summary>What are your opening hours?</summary>
-                <p><?php foreach (COMPANY_HOURS as [$day, $time]) echo $day . ': <span class="nowrap">' . $time . '</span><br>'; ?></p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- 9. Quote form + contact details -->
-<section class="home-section" id="quote" aria-labelledby="quote-title">
-    <div class="container home-quote-grid">
-        <div class="home-quote-form">
-            <h2 id="quote-title">Request a free quote</h2>
-            <p class="home-quote-intro">Tell us about your device. We reply within 24 hours.</p>
-            <form action="send-quote.php" method="POST" class="quote-form">
-                <?php include 'includes/form-feedback.php'; ?>
-                <input type="hidden" name="return" value="home">
-                <div class="hp-field" aria-hidden="true"><label for="q-website">Leave this empty</label><input type="text" id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="q-name">Your name *</label>
-                        <input type="text" id="q-name" name="name" required maxlength="100" autocomplete="name">
-                    </div>
-                    <div class="form-group">
-                        <label for="q-phone">Phone or WhatsApp number *</label>
-                        <input type="tel" id="q-phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+250 7XX XXX XXX">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="q-device">Device type *</label>
-                    <select id="q-device" name="device" required>
-                        <option value="">Choose a device</option>
-                        <option>Computer / Laptop</option>
-                        <option>Phone</option>
-                        <option>Tablet</option>
-                        <option>TV</option>
-                        <option>Printer</option>
-                        <option>Projector</option>
-                        <option>Network Device</option>
-                        <option>CCTV / Camera</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="q-problem">What's the problem? *</label>
-                    <textarea id="q-problem" name="problem" rows="4" required maxlength="5000" placeholder="e.g. My laptop won't turn on after a fall"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary btn-lg btn-full"><i class="fas fa-paper-plane"></i> Send my request</button>
-                <p class="form-message" role="status" aria-live="polite"></p>
-            </form>
-        </div>
-
-        <aside class="home-contact" aria-label="Contact details">
-            <ul class="home-contact-list">
-                <li><i class="fas fa-map-marker-alt"></i><div><strong>Address</strong><?php echo COMPANY_STREET ? COMPANY_STREET . ', ' : ''; ?><?php echo COMPANY_ADDRESS; ?></div></li>
-                <li><i class="fas fa-clock"></i><div><strong>Opening hours</strong><?php foreach (COMPANY_HOURS as [$day, $time]) echo $day . ': <span class="nowrap">' . $time . '</span><br>'; ?></div></li>
-                <li><i class="fas fa-phone"></i><div><strong>Phone</strong><a href="tel:+<?php echo COMPANY_WHATSAPP; ?>"><?php echo COMPANY_PHONE; ?></a></div></li>
-                <li><i class="fab fa-whatsapp"></i><div><strong>WhatsApp</strong><a href="<?php echo WHATSAPP_LINK; ?>" target="_blank" rel="noopener">Chat with us</a></div></li>
-                <li><i class="fas fa-envelope"></i><div><strong>Email</strong><a href="mailto:<?php echo COMPANY_PUBLIC_EMAIL; ?>"><?php echo COMPANY_PUBLIC_EMAIL; ?></a></div></li>
-            </ul>
-            <div class="home-map">
-                <iframe src="<?php echo COMPANY_MAP_EMBED; ?>" title="Map: Deeptimes Global in Kigali" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            </div>
-        </aside>
-    </div>
-</section>
 
 <?php require 'includes/footer.php'; ?>

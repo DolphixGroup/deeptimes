@@ -1,6 +1,6 @@
 <?php
 /*
- * Quote request handler, used by the forms on the home page and the contact page.
+ * Quote request handler for the quote form on the contact page (and the old quote.php).
  * - Sent by js/main.js (fetch, Accept: application/json): replies with JSON {success, message}.
  * - Sent without JavaScript: redirects back to the form with a message in the session.
  * Local testing: run the server with DT_MAIL_DRYRUN=/some/folder and emails are written
@@ -14,8 +14,8 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 $wants_json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
-// Where to send people back to (non-JavaScript fallback). Only known forms allowed.
-$return_to = ($_POST['return'] ?? '') === 'home' ? 'index.php#quote' : 'contact.php#quote-form';
+// Where to send people back to when JavaScript is off (the quote form lives on the contact page).
+$return_to = 'contact.php#quote-form';
 
 function respond(bool $ok, array $messages, string $return_to, bool $wants_json): void
 {

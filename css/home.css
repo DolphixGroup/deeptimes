@@ -115,45 +115,6 @@
 .review-card blockquote { margin: 0 0 0.75rem; color: var(--text); line-height: 1.6; }
 .review-card figcaption { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
 
-/* ---------- 8. FAQ ---------- */
-.home-faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
-.home-faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; }
-.home-faq summary {
-    cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.25rem; position: relative;
-    font-weight: 600; color: var(--primary); border-radius: 12px;
-}
-.home-faq summary::-webkit-details-marker { display: none; }
-.home-faq summary::after {
-    content: '+'; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%);
-    font-size: 1.4rem; font-weight: 400; color: var(--accent); transition: transform .2s ease;
-}
-.home-faq details[open] summary::after { content: '−'; }
-.home-faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.home-faq details p { padding: 0 1.25rem 1.1rem; color: var(--text-light); line-height: 1.65; }
-
-/* ---------- 9. Quote form + contact ---------- */
-.home-quote-grid { display: grid; gap: 2rem; }
-.home-quote-form {
-    background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem;
-    box-shadow: var(--shadow);
-}
-.home-quote-form h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
-.home-quote-intro { color: var(--text-light); margin: 0.25rem 0 1.25rem; }
-.home-quote-form .form-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
-.home-quote-form .form-message:empty { display: none; }
-.home-contact-list { list-style: none; display: grid; gap: 14px; margin-bottom: 1.25rem; }
-.home-contact-list li { display: flex; gap: 14px; align-items: flex-start; line-height: 1.55; font-size: 0.95rem; color: var(--text); }
-.home-contact-list i {
-    flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-    background: var(--accent-light); color: var(--accent);
-}
-.nowrap { white-space: nowrap; }
-.home-contact-list strong { display: block; color: var(--primary); font-size: 0.9rem; }
-.home-map iframe { width: 100%; height: 260px; border: 0; border-radius: 16px; display: block; }
-
-/* Spam trap field: off-screen for people, still filled in by bots */
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
 /* ---------- Scroll-in animation (only with JS, only if motion is OK) ---------- */
 @media (prefers-reduced-motion: no-preference) {
     .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
@@ -180,8 +141,6 @@
     .home-hero-points li { font-size: 0.95rem; }
     .home-brands img { width: 104px; height: 38px; }
     .home-reviews { grid-template-columns: repeat(3, 1fr); }
-    .home-quote-form { padding: 2rem; }
-    .home-quote-form .form-grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* ---------- Desktop (1024px+) ---------- */
@@ -195,6 +154,4 @@
     .home-steps { grid-template-columns: repeat(4, 1fr); }
     .home-steps li { padding: 1.5rem; }
     .step-num { position: static; margin-bottom: 0.85rem; }
-    .home-quote-grid { grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: start; }
-    .home-map iframe { height: 300px; }
 }
