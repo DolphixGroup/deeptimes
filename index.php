@@ -21,7 +21,7 @@ require 'includes/header.php';   // also loads $services (includes/services-data
     <div class="container home-hero-grid">
         <div class="home-hero-text">
             <p class="home-eyebrow"><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
-            <h1>Fast, reliable repair</h1>
+            <h1>Fast, Reliable Repair Services</h1>
             <ul class="home-hero-points">
                 <li><i class="fas fa-check"></i> Free quote before any repair</li>
                 <li><i class="fas fa-check"></i> Updates while we fix your device</li>
@@ -119,8 +119,8 @@ require 'includes/header.php';   // also loads $services (includes/services-data
     <div class="container home-stats-grid">
         <div class="home-stat"><span class="home-stat-num" data-count="15">15</span><span class="home-stat-label">Technicians</span></div>
         <div class="home-stat"><span class="home-stat-num" data-count="1000" data-suffix="+">1000+</span><span class="home-stat-label">Devices repaired</span></div>
-        <div class="home-stat"><span class="home-stat-num" data-count="1000" data-suffix="+">1000+</span><span class="home-stat-label">Satisfied customers</span></div>
-        <!-- 1000+ is the figure the site has always shown; update it when you have newer counts -->
+        <div class="home-stat"><span class="home-stat-num" data-count="500" data-suffix="+">500+</span><span class="home-stat-label">Satisfied customers</span></div>
+        <!-- Owner figures (2026-12-17): 15 technicians, 1000+ devices repaired, 500+ satisfied customers -->
     </div>
 </section>
 
