@@ -686,3 +686,6 @@ a:hover { color: var(--accent-hover); }
 
 /* Spam trap field: off-screen for people, still filled in by bots */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-message:empty { display: none; }
+.field-hint { margin-top: 6px; font-size: 0.82rem; color: var(--text-light); }

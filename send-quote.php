@@ -62,6 +62,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$too_big = 'The photo is too large. Please choose a smaller photo, or send the request without it and share the photo on WhatsApp.';
+
+// Over the server's post_max_size, PHP drops the whole form: say why instead of "enter your name".
+if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    respond(false, [$too_big], $return_to, $wants_json);
+}
+
+// Simple flood limit: at most 5 requests per visitor address per 10 minutes.
+function too_many_requests(): bool
+{
+    $file = sys_get_temp_dir() . '/dtg-quote-' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $now = time();
+    $hits = array_filter(array_map('intval', @file($file, FILE_IGNORE_NEW_LINES) ?: []), fn($t) => $t > $now - 600);
+    if (count($hits) >= 5) return true;
+    $hits[] = $now;
+    @file_put_contents($file, implode("\n", $hits), LOCK_EX);
+    return false;
+}
+
 // Spam trap: real people never see or fill the "website" field.
 if (trim($_POST['website'] ?? '') !== '') {
     respond(true, ['Thank you! We will get back to you within 24 hours.'], $return_to, $wants_json);
@@ -76,6 +95,7 @@ $problem = trim($_POST['problem'] ?? '');
 $errors = [];
 if ($name === '')                                                 $errors[] = 'Please enter your name.';
 if ($phone === '' && $email === '')                               $errors[] = 'Please give a phone number or email so we can reply.';
+if ($phone !== '' && preg_match_all('/\d/', $phone) < 7)          $errors[] = 'Please check your phone number (at least 7 digits).';
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))  $errors[] = 'Please check your email address.';
 if ($device === '')                                               $errors[] = 'Please choose a device type.';
 if ($problem === '')                                              $errors[] = 'Please describe the problem.';
@@ -89,8 +109,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE)
     $f = $_FILES['image'];
     $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/heic' => 'heic'];
     $type = $f['error'] === UPLOAD_ERR_OK ? (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) : '';
-    if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] > 5 * 1024 * 1024) {
-        $errors[] = 'The photo could not be uploaded. Please use an image under 5 MB.';
+    if (in_array($f['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || $f['size'] > 5 * 1024 * 1024) {
+        $errors[] = $too_big;
+    } elseif ($f['error'] !== UPLOAD_ERR_OK) {
+        $errors[] = 'The photo could not be uploaded. Please try again, or send it on WhatsApp.';
     } elseif (!isset($allowed[$type])) {
         $errors[] = 'Please upload a photo (JPG, PNG, WebP, GIF or HEIC).';
     } else {
@@ -99,6 +121,11 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE)
 }
 
 if ($errors) respond(false, $errors, $return_to, $wants_json);
+
+// Only requests that are about to be sent count towards the flood limit.
+if (too_many_requests()) {
+    respond(false, ['You have sent several requests in a short time. Please wait a few minutes, or call or WhatsApp us on ' . COMPANY_PHONE . '.'], $return_to, $wants_json);
+}
 
 $h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $cell = "padding:8px;border:1px solid #ddd;";

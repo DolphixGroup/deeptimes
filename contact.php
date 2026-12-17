@@ -1,4 +1,10 @@
-<?php session_start(); ?>
+<?php
+session_start();
+// After an error without JavaScript, put back what the visitor typed.
+$old = $_SESSION['form_data'] ?? [];
+unset($_SESSION['form_data']);
+$v = fn($k) => htmlspecialchars($old[$k] ?? '', ENT_QUOTES, 'UTF-8');
+?>
 <?php $page_title = 'Contact Us & Request a Free Quote'; $page_desc = 'Call, WhatsApp or send us your device problem for a free repair quote. Deeptimes Global, Kigali, Rwanda. Open Monday to Saturday.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
@@ -69,44 +75,45 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name">
+                        <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name" value="<?php echo $v('name'); ?>">
                     </div>
                     <div class="form-group">
                         <label for="email">Email <span class="label-note">(optional, for a confirmation)</span></label>
-                        <input type="email" id="email" name="email" maxlength="255" autocomplete="email" placeholder="your@email.com">
+                        <input type="email" id="email" name="email" maxlength="255" autocomplete="email" placeholder="your@email.com" value="<?php echo $v('email'); ?>">
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone or WhatsApp number *</label>
-                        <input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+250 7XX XXX XXX">
+                        <input type="tel" id="phone" name="phone" required maxlength="30" autocomplete="tel" pattern="[+]?[0-9 \(\)\-]{7,}" title="Enter a phone number with at least 7 digits, e.g. +250 788 123 456" placeholder="+250 7XX XXX XXX" value="<?php echo $v('phone'); ?>">
                     </div>
                     <div class="form-group">
                         <label for="device">Device Type *</label>
                         <select id="device" name="device" required>
                             <option value="">Select device type</option>
-                            <option value="Computer">Computer</option>
-                            <option value="Phone">Phone</option>
-                            <option value="TV">TV</option>
-                            <option value="Tablet">Tablet</option>
-                            <option value="Printer">Printer</option>
-                            <option value="Projector">Projector</option>
-                            <option value="Network Device">Network Device</option>
-                            <option value="CCTV / Camera">CCTV / Camera</option>
-                            <option value="Other">Other</option>
+                            <option value="Computer"<?php if (($old['device'] ?? '') === 'Computer') echo ' selected'; ?>>Computer</option>
+                            <option value="Phone"<?php if (($old['device'] ?? '') === 'Phone') echo ' selected'; ?>>Phone</option>
+                            <option value="TV"<?php if (($old['device'] ?? '') === 'TV') echo ' selected'; ?>>TV</option>
+                            <option value="Tablet"<?php if (($old['device'] ?? '') === 'Tablet') echo ' selected'; ?>>Tablet</option>
+                            <option value="Printer"<?php if (($old['device'] ?? '') === 'Printer') echo ' selected'; ?>>Printer</option>
+                            <option value="Projector"<?php if (($old['device'] ?? '') === 'Projector') echo ' selected'; ?>>Projector</option>
+                            <option value="Network Device"<?php if (($old['device'] ?? '') === 'Network Device') echo ' selected'; ?>>Network Device</option>
+                            <option value="CCTV / Camera"<?php if (($old['device'] ?? '') === 'CCTV / Camera') echo ' selected'; ?>>CCTV / Camera</option>
+                            <option value="Other"<?php if (($old['device'] ?? '') === 'Other') echo ' selected'; ?>>Other</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="problem">Problem Description *</label>
-                    <textarea id="problem" name="problem" rows="5" required placeholder="Describe the issue with your device..."></textarea>
+                    <textarea id="problem" name="problem" rows="5" required maxlength="5000" placeholder="Describe the issue with your device..."><?php echo $v('problem'); ?></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="image">Upload Image (optional)</label>
-                    <input type="file" id="image" name="image" accept="image/*" class="file-input">
+                    <label for="image">Photo of the device <span class="label-note">(optional)</span></label>
+                    <input type="file" id="image" name="image" accept="image/*" class="file-input" aria-describedby="image-hint">
+                    <p class="field-hint" id="image-hint">A photo helps us quote faster. Large photos are shrunk automatically.</p>
                 </div>
                 <button type="submit" class="btn btn-primary btn-lg btn-full">
                     <i class="fas fa-paper-plane"></i> Send Quote Request
                 </button>
-                <div class="form-message" id="formMessage"></div>
+                <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
             </form>
         </div>
     </div>

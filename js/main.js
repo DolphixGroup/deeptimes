@@ -107,34 +107,80 @@ function changeImg(el) {
     nums.forEach(el => io.observe(el));
 })();
 
-// ===== Quote forms (home, contact, quote page): send without leaving the page =====
+// ===== Quote forms (contact page, old quote page): send without leaving the page =====
+const PHOTO_MAX_BYTES = 5 * 1024 * 1024;   // same limit as send-quote.php
+const PHOTO_MAX_SIDE = 1600;               // px; plenty for a repair quote
+
+// Shrink a phone photo before upload (a 4 MB photo becomes about 300 KB), so it never
+// hits the server's upload limit. Returns the original file if the browser can't read it
+// (for example HEIC outside Safari) or if it is already small.
+async function shrinkPhoto(file) {
+    if (!file || !file.type.startsWith('image/') || file.type === 'image/gif') return file;
+    if (file.size < 600 * 1024) return file;
+    try {
+        const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.82));
+        return blob && blob.size < file.size ? new File([blob], 'device-photo.jpg', { type: 'image/jpeg' }) : file;
+    } catch (err) {
+        return file;
+    }
+}
+
 document.querySelectorAll('form.quote-form, #quoteForm').forEach(form => {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const msg = form.querySelector('.form-message');
         const btn = form.querySelector('button[type="submit"]');
         const label = btn.innerHTML;
+        const show = (ok, text) => {
+            if (!msg) return;
+            msg.textContent = text;
+            msg.className = 'form-message ' + (ok ? 'success' : 'error');
+        };
+
+        if (msg) { msg.textContent = ''; msg.className = 'form-message'; }
+        const body = new FormData(form);
+        const fileInput = form.querySelector('input[type="file"]');
+        const file = fileInput && fileInput.files[0];
+
+        if (file && !file.type.startsWith('image/')) {
+            show(false, 'Please choose a photo (JPG, PNG, WebP, GIF or HEIC).');
+            return;
+        }
 
         btn.disabled = true;
-        btn.textContent = 'Sending…';
-        if (msg) { msg.textContent = ''; msg.className = 'form-message'; }
+        btn.textContent = file ? 'Preparing photo…' : 'Sending…';
+
+        if (file) {
+            const photo = await shrinkPhoto(file);
+            if (photo.size > PHOTO_MAX_BYTES) {
+                show(false, 'The photo is too large. Please choose a smaller photo, or send the request without it and share the photo on WhatsApp.');
+                btn.disabled = false;
+                btn.innerHTML = label;
+                return;
+            }
+            body.set(fileInput.name, photo, photo.name);
+            btn.textContent = 'Sending…';
+        }
 
         let data;
         try {
             const res = await fetch('send-quote.php', {
                 method: 'POST',
-                body: new FormData(form),
+                body,
                 headers: { 'Accept': 'application/json' }
             });
             data = await res.json();
         } catch (err) {
-            data = { success: false, message: 'Sorry, something went wrong. Please call or WhatsApp us instead.' };
+            data = { success: false, message: 'Sorry, your request could not be sent. Please call or WhatsApp us instead.' };
         }
 
-        if (msg) {
-            msg.textContent = data.message;
-            msg.className = 'form-message ' + (data.success ? 'success' : 'error');
-        }
+        show(data.success, data.message);
         if (data.success) form.reset();
         btn.disabled = false;
         btn.innerHTML = label;
