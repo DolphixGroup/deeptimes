@@ -1,4 +1,4 @@
-<?php $page_title = 'Computer Repair'; $page_desc = 'Computer Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Computer & Laptop Repair in Kigali'; $page_desc = 'Desktop, laptop and all-in-one repair in Kigali: hardware faults, virus removal, OS reinstall, RAM/SSD upgrades and motherboard repair.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

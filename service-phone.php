@@ -1,4 +1,4 @@
-<?php $page_title = 'Phone Repair'; $page_desc = 'Phone Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Phone Screen & Battery Repair in Kigali'; $page_desc = 'iPhone, Samsung, Huawei and other smartphone repair in Kigali: screen replacement, battery swaps, charging ports and water damage.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

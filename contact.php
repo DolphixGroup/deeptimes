@@ -1,5 +1,5 @@
 <?php session_start(); ?>
-<?php $page_title = 'Contact Us'; $page_desc = 'Get in touch with Deeptimes Global for repair inquiries and quote requests.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Contact Us & Request a Free Quote'; $page_desc = 'Call, WhatsApp or send us your device problem for a free repair quote. DeepTimes Global, Kigali, Rwanda. Open Monday to Saturday.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

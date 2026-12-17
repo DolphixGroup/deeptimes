@@ -1,4 +1,4 @@
-<?php $page_title = 'Tablet Repair'; $page_desc = 'Tablet Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Tablet & iPad Repair in Kigali'; $page_desc = 'iPad and Android tablet repair in Kigali: screen replacement, battery fixes, charging problems and software troubleshooting.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

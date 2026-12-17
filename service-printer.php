@@ -1,4 +1,4 @@
-<?php $page_title = 'Printer Repair'; $page_desc = 'Printer Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Printer Repair & Servicing in Kigali'; $page_desc = 'Inkjet, laser and multifunction printer repair in Kigali: paper jams, print quality, connectivity problems and part replacement.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

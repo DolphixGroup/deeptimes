@@ -1,6 +1,6 @@
 <?php 
-$page_title = 'Camera Installation'; 
-$page_desc = 'CCTV Camera Installation and Configuration Services by DeepTimes Global in Kigali, Rwanda.'; 
+$page_title = 'CCTV Camera Installation in Kigali'; 
+$page_desc = 'CCTV camera installation, configuration and maintenance for homes and businesses in Kigali, Rwanda.'; 
 require 'includes/header.php'; 
 ?>
 

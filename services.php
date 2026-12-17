@@ -1,4 +1,4 @@
-<?php $page_title = 'Our Services'; $page_desc = 'Full range of professional electronic device repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Electronics Repair Services in Kigali'; $page_desc = 'Repair of computers, phones, tablets, TVs, printers, projectors and network devices, plus CCTV installation, in Kigali, Rwanda.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

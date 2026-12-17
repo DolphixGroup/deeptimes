@@ -1,4 +1,4 @@
-<?php $page_title = 'Request a Quote'; $page_desc = 'Submit a repair quote request online.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Request a Quote'; $noindex = true; $page_desc = 'Submit a repair quote request online.'; require 'includes/header.php'; ?>
 <section class="page-hero"><div class="container"><h1>Request a Quote</h1><p>Tell us about your device and we'll get back to you</p></div></section>
 <section class="section"><div class="container">
 <form class="quote-form" id="quoteForm" enctype="multipart/form-data">

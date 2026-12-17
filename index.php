@@ -1,4 +1,4 @@
-<?php $page_title = 'Home'; $preload_image = 'assets/images/hero/lab.webp'; require 'includes/header.php'; ?>
+<?php $page_title = 'Computer & Phone Repair in Kigali'; $page_desc = 'Computer, laptop, phone, tablet, TV, printer and network repair in Kigali, Rwanda. Free quotes, quality parts and a warranty on repairs.'; $preload_image = 'assets/images/hero/lab.webp'; require 'includes/header.php'; ?>
 
 <!-- Hero Slider -->
 <section class="hero-slider" id="heroSlider">
@@ -14,7 +14,7 @@
         <div class="slide" data-bg="assets/images/hero/phone-tab.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
-                <h1>Phone & Tablet Repair</h1>
+                <h2 class="slide-title">Phone & Tablet Repair</h2>
                 <p>Screen replacements, battery fixes, and more for all smartphone brands</p>
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>
@@ -22,7 +22,7 @@
         <div class="slide" data-bg="assets/images/hero/pro-printer.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
-                <h1>Printer & Projector Services</h1>
+                <h2 class="slide-title">Printer & Projector Services</h2>
                 <p>Complete servicing for inkjet, laser printers and all projector types</p>
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>
@@ -30,7 +30,7 @@
         <div class="slide" data-bg="assets/images/hero/network.webp">
             <div class="slide-overlay"></div>
             <div class="slide-content container">
-                <h1>Network & TV Repair</h1>
+                <h2 class="slide-title">Network & TV Repair</h2>
                 <p>Routers, switches, Smart TVs — we keep you connected</p>
                 <!-- <a href="contact.php#quote-form" class="btn btn-primary btn-lg">Request a Quote</a> -->
             </div>

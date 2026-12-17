@@ -1,4 +1,4 @@
-<?php $page_title = 'Projector Repair'; $page_desc = 'Projector Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Projector Repair in Kigali'; $page_desc = 'DLP, LCD and LED projector repair in Kigali: lamp replacement, colour wheel fixes, overheating and image quality problems.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">

@@ -145,7 +145,7 @@ a:hover { color: var(--accent-hover); }
     flex-direction: column; justify-content: center; align-items: center;
     text-align: center; color: #fff; padding-top: 80px;
 }
-.slide-content h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; max-width: 700px; }
+.slide-content h1, .slide-content .slide-title { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; max-width: 700px; }
 .slide-content p { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 22px; max-width: 560px; }
 
 .slider-arrow {
@@ -574,7 +574,7 @@ a:hover { color: var(--accent-hover); }
     .service-card { padding: 1.5rem 1.25rem; }
     .service-icon { width: 52px; height: 52px; font-size: 1.3rem; }
 
-    .slide-content h1 { font-size: 2rem; }
+    .slide-content h1, .slide-content .slide-title { font-size: 2rem; }
     .slide-content p { font-size: 1rem; }
     .slider-arrow { width: 40px; height: 40px; font-size: 0.85rem; }
     .slider-prev { left: 12px; }
@@ -600,7 +600,7 @@ a:hover { color: var(--accent-hover); }
     .services-grid { grid-template-columns: 1fr; }
     .features-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; }
-    .slide-content h1 { font-size: 1.6rem; }
+    .slide-content h1, .slide-content .slide-title { font-size: 1.6rem; }
     .hero-slider { min-height: 500px; }
 }
 @media (max-width: 992px) {

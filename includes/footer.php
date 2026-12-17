@@ -21,6 +21,7 @@
         <li class="footer-service-hidden"><a href="service-printer.php">Printer Repair</a></li>
         <li class="footer-service-hidden"><a href="service-projector.php">Projector Repair</a></li>
         <li class="footer-service-hidden"><a href="service-network.php">Network Devices</a></li>
+        <li class="footer-service-hidden"><a href="service-camera.php">CCTV Camera Installation</a></li>
     </ul>
     <button class="footer-toggle-btn" onclick="toggleFooterServices(this)" aria-expanded="false">
         View More <i class="fas fa-chevron-down"></i>
@@ -41,11 +42,10 @@
     <p><i class="fas fa-envelope"></i> <a href="mailto:<?php echo COMPANY_PUBLIC_EMAIL; ?>"><?php echo COMPANY_PUBLIC_EMAIL; ?></a></p>
     <p><i class="fas fa-map-marker-alt"></i> <?php echo COMPANY_ADDRESS; ?></p>
     <div class="footer-socials">
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#" aria-label="WhatsApp"><i class="fab fa-tiktok"></i></a>
+        <a href="<?php echo SOCIAL_FACEBOOK; ?>" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        <a href="<?php echo SOCIAL_INSTAGRAM; ?>" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+        <a href="<?php echo SOCIAL_X; ?>" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+        <a href="<?php echo SOCIAL_TIKTOK; ?>" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
     </div>
 </div>
 

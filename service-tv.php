@@ -1,4 +1,4 @@
-<?php $page_title = 'TV Repair'; $page_desc = 'TV Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'TV Repair in Kigali'; $page_desc = 'LED, LCD, OLED and Smart TV repair in Kigali: display faults, power supply and motherboard failures, and backlight problems.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">
@@ -17,7 +17,6 @@
                 <img src="assets/images/services/tv/1.webp" alt="TV Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/tv/2.webp" alt="TV Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
                 <img src="assets/images/services/tv/3.opt.webp" alt="TV Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tv/" alt="TV Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">

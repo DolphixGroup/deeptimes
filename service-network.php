@@ -1,4 +1,4 @@
-<?php $page_title = 'Network Device Repair'; $page_desc = 'Network Device Repair services by Deeptimes Global in Kigali, Rwanda.'; require 'includes/header.php'; ?>
+<?php $page_title = 'Router & Network Device Repair in Kigali'; $page_desc = 'Router, switch, access point and modem troubleshooting and repair in Kigali. We get your network connected again quickly.'; require 'includes/header.php'; ?>
 
 <section class="page-hero">
     <div class="container">
