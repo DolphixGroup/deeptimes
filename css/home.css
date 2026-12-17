@@ -177,10 +177,15 @@
 
 /* ---------- Benefits: workshop animation at its real size (553px) beside the cards ---------- */
 .benefits-layout { display: grid; gap: 1.75rem; align-items: center; }
-.benefits-media { max-width: 553px; margin: 0 auto; width: 100%; }
-.benefits-media img {
-    width: 100%; height: auto; display: block; border-radius: 20px;
+.benefits-media {
+    max-width: 553px; margin: 0 auto; width: 100%;
+    border-radius: 20px; overflow: hidden;              /* keeps the blurred edge inside the frame */
     box-shadow: 0 18px 45px rgba(10,37,64,0.18);
+}
+.benefits-media img {
+    width: 100%; height: auto; display: block;
+    filter: blur(1.5px);                                /* softens the generated look; raise or lower to taste */
+    transform: scale(1.03);                             /* hides the faded blur edge */
 }
 .benefits-title { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 1rem; }
 @media (min-width: 1024px) {
