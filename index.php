@@ -127,6 +127,7 @@
       <img src="assets/images/brands/dlink.webp" alt="D-Link" loading="lazy" decoding="async">
       <img src="assets/images/brands/netgear.webp" alt="Netgear" loading="lazy" decoding="async">
     </div>
+    <p class="brands-note">We repair all major brands. Brand names and logos belong to their owners; we are not an authorised service partner.</p>
   </div>
 </section>
 <!-- CTA -->

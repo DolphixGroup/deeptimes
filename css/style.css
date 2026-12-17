@@ -656,3 +656,5 @@ a:hover { color: var(--accent-hover); }
 /* Footer contact links (email) match the footer text */
 .footer-col p a { color: inherit; }
 .footer-col p a:hover { color: #fff; }
+
+.brands-note { margin-top: 18px; text-align: center; font-size: 0.8rem; color: var(--text-light); }

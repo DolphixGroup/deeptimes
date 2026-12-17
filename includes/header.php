@@ -88,7 +88,7 @@ $e = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <img src="assets/images/logo/logo.png" alt="Deeptimes Global" class="logo-img">
             <div class="logo-text">
                 <!-- <span class="logo-name">Deeptimes <span class="logo-accent">Global</span></span> -->
-                <span class="logo-tagline">Fast &amp; Reliable Computer Repair Services</span>
+                <span class="logo-tagline">Electronics Repair &amp; IT Services</span>
             </div>
         </a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
