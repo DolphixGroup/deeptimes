@@ -207,10 +207,10 @@
     filter: blur(1.5px);                                /* softens the generated look; raise or lower to taste */
     transform: scale(1.03);                             /* hides the faded blur edge */
 }
-/* See-through black layer over the animation: makes the blur look deliberate. 0.3 = 30% black; raise to darken. */
+/* See-through black layer over the animation: makes the blur look deliberate. 0.4 = 40% black; raise to darken. */
 .benefits-media::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.4);
 }
 .benefits-title { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 1rem; }
 @media (min-width: 768px) {
