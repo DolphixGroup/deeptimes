@@ -198,6 +198,7 @@
 .benefits-media {
     margin: 0 -24px; width: calc(100% + 48px);         /* phones: edge to edge (cancels the container padding) */
     border-radius: 0; overflow: hidden;                 /* keeps the blurred edge inside the frame */
+    position: relative;
     box-shadow: 0 18px 45px rgba(10,37,64,0.18);
 }
 .benefits-media img {
@@ -205,6 +206,11 @@
     aspect-ratio: 16 / 10; object-fit: cover;           /* a little taller than the 16:9 source; trims ~5% per side */
     filter: blur(1.5px);                                /* softens the generated look; raise or lower to taste */
     transform: scale(1.03);                             /* hides the faded blur edge */
+}
+/* See-through black layer over the animation: makes the blur look deliberate. 0.3 = 30% black; raise to darken. */
+.benefits-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: rgba(0, 0, 0, 0.3);
 }
 .benefits-title { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 1rem; }
 @media (min-width: 768px) {
