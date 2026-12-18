@@ -346,7 +346,6 @@ a:hover { color: var(--accent-hover); }
 .service-info h2 { font-size: 1.75rem; margin-bottom: 1rem; color: var(--primary); }
 .service-info p { color: var(--text-light); margin-bottom: 1.25rem; line-height: 1.7; }
 .service-info h3 { margin-bottom: 0.75rem; font-size: 1.15rem; color: var(--primary); }
-.service-info .check-list + h3 { margin-top: 1.75rem; }
 
 /* ===== CHECK LIST ===== */
 .check-list, .check-list-enhanced { list-style: none; padding: 0; }

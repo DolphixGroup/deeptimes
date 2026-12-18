@@ -39,14 +39,6 @@ require 'includes/header.php';
                 <li><i class="fas fa-check-circle"></i> Security system upgrades</li>
             </ul>
 
-            <h3>Why Choose Us?</h3>
-            <ul class="check-list">
-                <li><i class="fas fa-check-circle"></i> Professional and experienced technicians</li>
-                <li><i class="fas fa-check-circle"></i> High-quality equipment and installation</li>
-                <li><i class="fas fa-check-circle"></i> Fast and reliable service</li>
-                <li><i class="fas fa-check-circle"></i> Warranty based on service type</li>
-            </ul>
-
             <a href="contact.php?device=Camera#quote-form" class="btn btn-primary btn-lg" style="margin-top:1.5rem;">
                 <i class="fas fa-paper-plane"></i> Request a Quote
             </a>
