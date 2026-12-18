@@ -8,9 +8,9 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-.home-section { padding: 3.5rem 0; }
+.home-section { padding: 2.25rem 0; }
 .home-section-alt { background: var(--bg-alt); }
-.home-heading { text-align: center; max-width: 640px; margin: 0 auto 2rem; }
+.home-heading { text-align: center; max-width: 640px; margin: 0 auto 1.5rem; }
 .home-heading h2 { font-size: 1.65rem; line-height: 1.25; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
 .home-heading p { margin-top: 0.5rem; color: var(--text-light); }
 
@@ -44,7 +44,7 @@
 }
 
 /* ---------- 2. Benefits ---------- */
-.home-benefits { padding-top: 2.5rem; }
+.home-benefits { padding-top: 2rem; }
 .benefit-grid { display: grid; gap: 16px; }
 .benefit-card {
     background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;
@@ -99,10 +99,10 @@
 .home-stat-label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
 
 /* ---------- 6. Brands: slim sliding band ---------- */
-.brand-band { padding: 2.5rem 0 2rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.brand-band { padding: 1.75rem 0 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .brand-band-label {
     text-align: center; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--text-light); margin-bottom: 1.5rem;
+    text-transform: uppercase; color: var(--text-light); margin-bottom: 1.1rem;
 }
 .brand-marquee {
     overflow: hidden;
@@ -149,7 +149,7 @@
 }
 
 @media (min-width: 768px) {
-    .home-section { padding: 4.5rem 0; }
+    .home-section { padding: 2.75rem 0; }
     .home-heading h2 { font-size: 2rem; }
     .home-hero h1 { font-size: 2.75rem; }
     .benefit-grid { grid-template-columns: repeat(3, 1fr); }

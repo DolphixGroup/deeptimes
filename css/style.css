@@ -428,7 +428,7 @@ a:hover { color: var(--accent-hover); }
 .map-container iframe { width: 100%; height: 450px; border: 0; }
 
 /* ===== FOOTER ===== */
-.footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 4rem 0 1.5rem; }
+.footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 3rem 0 1.5rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
 .footer-brand h3 { color: #fff; font-size: 1.3rem; margin-bottom: 12px; }
 .footer-brand h3 i { margin-right: 8px; }
@@ -590,7 +590,7 @@ a:hover { color: var(--accent-hover); }
 
     .page-hero { padding: 6rem 0 2.5rem; }
     .page-hero h1 { font-size: 1.8rem; }
-    .section { padding: 3.5rem 0; }
+    .section { padding: 2rem 0; }
     .section-title { font-size: 1.6rem; }
 
     .stats-bar { flex-direction: column; gap: 16px; padding: 20px; }
