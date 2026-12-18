@@ -2,3 +2,6 @@
 node_modules/
 .env
 *.rar
+# Customer uploads never belong in git (the form no longer stores any)
+uploads/*
+!uploads/.gitkeep
