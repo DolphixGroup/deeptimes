@@ -17,7 +17,6 @@
                 <img src="assets/images/services/phone/phone-repair1.webp" alt="Phone Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/phone/phone-repair2.webp" alt="Phone Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
                 <img src="assets/images/services/phone/xr.webp" alt="Phone Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/phone/talet.jpg" alt="Phone Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">

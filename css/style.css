@@ -337,6 +337,7 @@ a:hover { color: var(--accent-hover); }
 }
 .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gallery-thumbs[hidden] { display: none; }
 .gallery-thumbs img {
     width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px;
     cursor: pointer; border: 2px solid transparent; transition: var(--transition); opacity: 0.6;
@@ -345,6 +346,7 @@ a:hover { color: var(--accent-hover); }
 .service-info h2 { font-size: 1.75rem; margin-bottom: 1rem; color: var(--primary); }
 .service-info p { color: var(--text-light); margin-bottom: 1.25rem; line-height: 1.7; }
 .service-info h3 { margin-bottom: 0.75rem; font-size: 1.15rem; color: var(--primary); }
+.service-info .check-list + h3 { margin-top: 1.75rem; }
 
 /* ===== CHECK LIST ===== */
 .check-list, .check-list-enhanced { list-style: none; padding: 0; }

@@ -63,6 +63,16 @@ function changeImg(el) {
     el.classList.add('active');
 }
 
+// A thumbnail row only helps with 2+ photos: hide it if photos fail to load and fewer remain.
+document.querySelectorAll('.gallery-thumbs').forEach(row => {
+    const tidy = () => {
+        const ok = [...row.querySelectorAll('img')].filter(i => i.style.display !== 'none' && !(i.complete && i.naturalWidth === 0));
+        row.hidden = ok.length < 2;
+    };
+    row.querySelectorAll('img').forEach(i => { i.addEventListener('error', tidy); i.addEventListener('load', tidy); });
+    tidy();
+});
+
 // ===== Scroll-in animation for [data-reveal] (CSS hides them only when motion is OK) =====
 (function () {
     const items = document.querySelectorAll('[data-reveal]');

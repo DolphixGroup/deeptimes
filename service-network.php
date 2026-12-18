@@ -14,7 +14,6 @@
                 <img id="mainImg" src="assets/images/services/network/4.webp" alt="Network Device Repair" onerror="this.src='assets/images/placeholder.jpg'">
             </div>
             <div class="gallery-thumbs">
-                <img src="assets/images/services/network/5.jpg" alt="Network Device Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/network/2.webp" alt="Network Device Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
                 <img src="assets/images/services/network/3.opt.webp" alt="Network Device Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
                 <img src="assets/images/services/network/1.webp" alt="Network Device Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">

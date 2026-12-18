@@ -16,8 +16,6 @@
             <div class="gallery-thumbs">
                 <img src="assets/images/services/computer/2.webp" alt="Computer Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/computer/3.webp" alt="Computer Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/computer/0.jpg" alt="Computer Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/computer/0.jpg" alt="Computer Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">

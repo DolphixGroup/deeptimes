@@ -17,7 +17,6 @@
                 <img src="assets/images/services/projector/1.jpg" alt="Projector Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/projector/2.jpg" alt="Projector Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
                 <img src="assets/images/services/projector/3.webp" alt="Projector Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/projector/4.jpg" alt="Projector Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">

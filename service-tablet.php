@@ -16,8 +16,6 @@
             <div class="gallery-thumbs">
                 <img src="assets/images/services/tablet/tablet-repair4.webp" alt="Tablet Repair 1" loading="lazy" decoding="async" onclick="changeImg(this)" class="active" onerror="this.style.display='none'">
                 <img src="assets/images/services/tablet/tablet-repair.webp" alt="Tablet Repair 2" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tablet/Tab.jpg" alt="Tablet Repair 3" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
-                <img src="assets/images/services/tablet/4.jpg" alt="Tablet Repair 4" loading="lazy" decoding="async" onclick="changeImg(this)" onerror="this.style.display='none'">
             </div>
         </div>
         <div class="service-info">
