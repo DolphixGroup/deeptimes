@@ -42,7 +42,7 @@ require 'includes/header.php';   // also loads $services (includes/services-data
             </picture>
         </div>
         <div>
-        <h2 id="benefits-title" class="benefits-title">Why choose Deeptimes Global</h2>
+        <h2 id="benefits-title" class="benefits-title">Why Choose Us</h2>
         <div class="benefit-grid">
             <div class="benefit-card" data-reveal>
                 <div class="benefit-icon"><i class="fas fa-route"></i></div>
